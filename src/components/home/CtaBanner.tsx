@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageSquare, ArrowRight, Clock } from 'lucide-react';
+import { Phone, MessageSquare, ArrowRight, Clock, MapPin } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
@@ -69,11 +69,23 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
         </div>
 
         <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-charcoal-400">
-          <span>📍 KM Complex, SM Junction, Thrissur</span>
-          <span>•</span>
-          <span>⚡ 7 Days a Week Support</span>
-          <span>•</span>
-          <span>📞 Secondary Line: {COMPANY_INFO.secondaryPhone}</span>
+          <span className="flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-yellow" />
+            <span>KM Complex, SM Junction, Thrissur</span>
+          </span>
+          <span className="text-charcoal-600">•</span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-yellow" />
+            <span>7 Days a Week Support</span>
+          </span>
+          <span className="text-charcoal-600">•</span>
+          <a
+            href={`tel:${COMPANY_INFO.secondaryPhoneRaw}`}
+            className="flex items-center gap-1.5 hover:text-yellow transition-colors"
+          >
+            <Phone className="w-3.5 h-3.5 text-yellow" />
+            <span>Secondary Line: {COMPANY_INFO.secondaryPhone}</span>
+          </a>
         </div>
       </div>
     </section>

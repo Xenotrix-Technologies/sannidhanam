@@ -138,10 +138,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-charcoal-100 mt-2">
-                  <span className="text-xs font-heading font-bold uppercase text-charcoal-500 group-hover:text-yellow-600 flex items-center gap-1">
+                <div className="px-6 py-3.5 flex items-center justify-between gap-3 border-t border-charcoal-100">
+                  <span className="text-xs font-heading font-bold uppercase text-charcoal-500 group-hover:text-yellow-600 flex items-center gap-1 transition-colors">
                     <span>Expand Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
                   </span>
 
                   <a
@@ -149,7 +149,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     onClick={(e) => e.stopPropagation()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 transition-colors"
+                    className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 transition-colors inline-flex items-center justify-center shrink-0"
                     title="Enquire on WhatsApp"
                     aria-label={`Enquire about ${project.title} on WhatsApp`}
                   >

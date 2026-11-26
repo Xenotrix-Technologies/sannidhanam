@@ -87,3 +87,10 @@ export interface QuoteRequest {
   notes?: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: 'Machinery' | 'Materials' | 'Services' | 'Booking';
+}
+

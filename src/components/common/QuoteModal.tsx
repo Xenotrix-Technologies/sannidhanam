@@ -129,21 +129,21 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <optgroup label="Heavy Machinery Fleet">
                     {MACHINERY_DATA.map((m) => (
                       <option key={m.id} value={`${m.name} (${m.model})`}>
-                        🚜 {m.name} – {m.model}
+                        {m.name} – {m.model}
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Earthmoving & Construction Services">
                     {SERVICES_DATA.map((s) => (
                       <option key={s.id} value={s.title}>
-                        ⚙️ {s.title}
+                        {s.title}
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Quarry Materials Supply">
                     {BUILDING_MATERIALS.map((mat) => (
                       <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
-                        📦 {mat.name}
+                        {mat.name}
                       </option>
                     ))}
                   </optgroup>

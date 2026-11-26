@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MessageSquare, MapPin, Clock, Mail, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Phone, MessageSquare, MapPin, Clock, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS } from '../data/companyData';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 
@@ -169,21 +169,6 @@ export const ContactPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-
-                <div className="pt-3 border-t border-charcoal-100 flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-yellow-600 shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-heading font-bold uppercase text-sm text-charcoal-800">
-                      Email Communication
-                    </h4>
-                    <a
-                      href={`mailto:${COMPANY_INFO.email}`}
-                      className="text-xs sm:text-sm text-charcoal-600 hover:text-yellow-600"
-                    >
-                      {COMPANY_INFO.email}
-                    </a>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -314,21 +299,21 @@ export const ContactPage: React.FC = () => {
                             <optgroup label="Machinery Fleet">
                               {MACHINERY_DATA.map((m) => (
                                 <option key={m.id} value={`${m.name} (${m.model})`}>
-                                  🚜 {m.name} – {m.model}
+                                  {m.name} – {m.model}
                                 </option>
                               ))}
                             </optgroup>
                             <optgroup label="Site Services">
                               {SERVICES_DATA.map((s) => (
                                 <option key={s.id} value={s.title}>
-                                  ⚙️ {s.title}
+                                  {s.title}
                                 </option>
                               ))}
                             </optgroup>
                             <optgroup label="Quarry Building Materials">
                               {BUILDING_MATERIALS.map((mat) => (
                                 <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
-                                  📦 {mat.name}
+                                  {mat.name}
                                 </option>
                               ))}
                             </optgroup>

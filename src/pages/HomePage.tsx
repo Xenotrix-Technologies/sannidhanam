@@ -7,6 +7,7 @@ import { WhyChooseUs } from '../components/home/WhyChooseUs';
 import { ProjectsPreview } from '../components/home/ProjectsPreview';
 import { StatsSection } from '../components/home/StatsSection';
 import { TestimonialsSection } from '../components/home/TestimonialsSection';
+import { FaqSection } from '../components/home/FaqSection';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { PageRoute, ProjectItem } from '../types';
 
@@ -31,6 +32,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <ProjectsPreview onNavigate={onNavigate} onSelectProject={onSelectProject} />
       <StatsSection />
       <TestimonialsSection />
+      <FaqSection onOpenQuoteModal={onOpenQuoteModal} />
       <CtaBanner onNavigate={onNavigate} onOpenQuoteModal={() => onOpenQuoteModal()} />
     </div>
   );

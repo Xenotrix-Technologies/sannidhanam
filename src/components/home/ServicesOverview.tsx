@@ -101,7 +101,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               </div>
 
               {/* Bottom Actions */}
-              <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-charcoal-200/60 mt-3">
+              <div className="px-6 py-3.5 flex items-center justify-between gap-3 border-t border-charcoal-200/60">
                 <button
                   onClick={() => onOpenQuoteModal(service.title)}
                   className="flex-1 py-2.5 px-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
@@ -114,7 +114,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                   href={getServiceWhatsAppUrl(service.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 transition-colors"
+                  className="p-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 transition-colors flex items-center justify-center shrink-0"
                   title="Enquire on WhatsApp"
                   aria-label={`Enquire about ${service.title} on WhatsApp`}
                 >

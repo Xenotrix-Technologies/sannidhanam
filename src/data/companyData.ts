@@ -1,4 +1,4 @@
-import { ServiceItem, MachineryItem, ProjectItem, MaterialItem, TestimonialItem, StatItem } from '../types';
+import { ServiceItem, MachineryItem, ProjectItem, MaterialItem, TestimonialItem, StatItem, FaqItem } from '../types';
 
 export const COMPANY_INFO = {
   name: 'Sannidhanam Earth Movers',
@@ -382,7 +382,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Foundation Stone',
     description: 'High-density natural hard granite quarry stones for solid basement foundations, retaining walls, and slope protection.',
     image: '/materials/rocks.jpg',
-    icon: '🪨',
     applications: 'Foundation masonry, boundary retaining walls, well-lining, and revetments.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   },
@@ -392,7 +391,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Concrete Aggregate (20mm / 40mm)',
     description: 'Machine-crushed angular blue granite metal offering superior interlocking strength for structural R.C.C. beams, slabs, and columns.',
     image: '/materials/crushed-metals.jpg',
-    icon: '⚙️',
     applications: 'Roof slabs, beams, bridge decks, heavy industrial concrete floors, and road WMM.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   },
@@ -402,7 +400,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Fine Aggregate',
     description: 'Precisely screened small-size angular aggregates for specialized thin-section concrete elements, hollow blocks, and lintels.',
     image: '/materials/baby-metals.jpg',
-    icon: '🔩',
     applications: 'Precast concrete, lintels, sunshades, interlocking paver base, and drainage gravel.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   },
@@ -412,7 +409,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Concrete Sand',
     description: 'Double-washed, cube-shaped manufactured sand engineered to replace river sand for high-strength concrete works with zero silt.',
     image: '/materials/m-sand.jpg',
-    icon: '🏖️',
     applications: 'Ready-mix concrete, brick laying mortar, column casting, and structural footings.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   },
@@ -422,7 +418,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Finishing Sand',
     description: 'Micro-filtered super fine sand providing an exceptionally smooth, crack-free finish for wall and ceiling plastering.',
     image: '/materials/p-sand.jpg',
-    icon: '✨',
     applications: 'Internal wall plastering, exterior facade plastering, and architectural moldings.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   },
@@ -432,7 +427,6 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     category: 'Specialized Fill',
     description: 'Consistent fine material mix designed for specialized soil compaction, pipe bedding, and agricultural soil balancing.',
     image: '/materials/slurry.jpg',
-    icon: '💧',
     applications: 'Utility pipe bedding, specialized sub-fill, brick manufacture, and landscape backfilling.',
     deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
   }
@@ -607,6 +601,57 @@ export const WHY_CHOOSE_US = [
     icon: 'ShieldCheck',
     title: 'Transparent, Direct Pricing',
     desc: 'Direct owner rates with zero broker commissions. Clear hourly, daily shift, or lump-sum contract pricing with itemized logging and verified fuel terms.'
+  }
+];
+
+export const FAQS_DATA: FaqItem[] = [
+  {
+    id: 'faq-1',
+    question: 'What heavy machinery is available for hire from Sannidhanam Earth Movers in Thrissur?',
+    answer: 'We operate an extensive company-owned fleet in Thrissur, Kerala, including JCB 3DX Backhoe Loaders, Hitachi ZX210 Heavy Tracked Excavators (20-ton class), Hitachi EX70 Mini Excavators for tight residential plots, Komatsu D65EX Crawler Bulldozers, high-impact Hydraulic Rock Breakers, and heavy multi-axle tipper dump trucks. All equipment is fully serviced and maintained.',
+    category: 'Machinery'
+  },
+  {
+    id: 'faq-2',
+    question: 'Are licensed and certified operators included with machinery rentals?',
+    answer: 'Yes. Every machinery hire from Sannidhanam includes licensed, safety-trained operators with extensive local experience on Kerala terrains—including laterite slopes, paddy fields, urban boundary lines, and rocky foundations. Our operators maintain precise structural lines and avoid over-excavation.',
+    category: 'Booking'
+  },
+  {
+    id: 'faq-3',
+    question: 'What certified building materials and aggregates do you supply?',
+    answer: 'We supply quarry-fresh building materials directly to your site across Thrissur. Our material catalog includes double-washed M-Sand (manufactured concrete sand), P-Sand (fine plastering sand), 20mm and 40mm crushed blue granite metal aggregates, 6mm/12mm baby metals, foundation boulder stones, and quarry stone dust. Delivery is handled by our tipper fleet in 1, 2, 3, or 5-unit loads.',
+    category: 'Materials'
+  },
+  {
+    id: 'faq-4',
+    question: 'Which locations in Kerala do you serve?',
+    answer: 'Our headquarters and machinery yard are based at SM Junction, Thrissur (KM Complex). We actively serve Thrissur Town, Wadakkanchery, Chelakkara, Ollur, Kunnamkulam, Guruvayur, Chalakudy, Irinjalakuda, Kodungallur, and neighboring areas across Central Kerala. Large-scale infrastructure contracts can be deployed throughout Kerala.',
+    category: 'Services'
+  },
+  {
+    id: 'faq-5',
+    question: 'Are your machinery and earthmoving services operational on Sundays and weekends?',
+    answer: 'Yes, we are operational 7 days a week, Monday through Sunday (6:00 AM to 9:00 PM). Construction projects in Kerala frequently work against strict monsoon deadlines and commercial handover schedules, so our team and fleet are scheduled every day of the week.',
+    category: 'Services'
+  },
+  {
+    id: 'faq-6',
+    question: 'How are machinery rental charges calculated?',
+    answer: 'We provide direct machine-owner pricing without third-party broker markups. Pricing structures include hourly hire for short residential tasks, full-day shift rates, weekly contracts, and customized monthly or lump-sum project rates for civil contractors and builders. Contact us for an immediate transparent rate sheet.',
+    category: 'Booking'
+  },
+  {
+    id: 'faq-7',
+    question: 'Do you undertake building demolition and hard rock breaking?',
+    answer: 'Yes. We specialize in controlled demolition of residential houses, obsolete commercial structures, and reinforced concrete foundations using hydraulic rock breakers attached to our heavy Hitachi excavators. Debris is systematically broken, loaded into tippers, and transported away from the site.',
+    category: 'Services'
+  },
+  {
+    id: 'faq-8',
+    question: 'How can I book a machine or request a site assessment quote?',
+    answer: 'You can call our direct phone lines at +91 9496697937 or +91 9846882822, click the WhatsApp button on our website for an instant chat with our dispatch desk, or submit an enquiry through our online quote form. We provide quick site evaluations and upfront quotations.',
+    category: 'Booking'
   }
 ];
 

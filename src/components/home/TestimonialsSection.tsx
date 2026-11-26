@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Quote } from 'lucide-react';
+import { Star, Quote, MapPin } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../../data/companyData';
 
 export const TestimonialsSection: React.FC = () => {
@@ -56,8 +56,9 @@ export const TestimonialsSection: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-charcoal-100 text-charcoal-600">
-                    📍 {t.location}
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-charcoal-100 text-charcoal-600">
+                    <MapPin className="w-3 h-3 text-yellow-600" />
+                    <span>{t.location}</span>
                   </span>
                 </div>
               </div>

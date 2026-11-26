@@ -52,6 +52,33 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // Dynamic SEO Page Title & Meta Description update
+  useEffect(() => {
+    const metaTitles: Record<PageRoute, string> = {
+      home: 'Sannidhanam Earth Movers | Heavy Equipment Hire, Earthmoving & Building Materials in Thrissur, Kerala',
+      about: 'About Us | Sannidhanam Earth Movers - 15+ Years Earthmoving Heritage in Thrissur, Kerala',
+      services: 'Earthmoving & Construction Services | JCB Hire, Excavation, Demolition & Materials in Thrissur',
+      machinery: 'Heavy Machinery Fleet | JCB 3DX, Hitachi Excavators, Rock Breakers & Dozers for Rent',
+      projects: 'Project Portfolio & Work Gallery | Sannidhanam Earth Movers Thrissur, Kerala',
+      contact: 'Contact Sannidhanam Earth Movers | SM Junction, Thrissur, Kerala - Call +91 9496697937'
+    };
+
+    const metaDescriptions: Record<PageRoute, string> = {
+      home: 'Sannidhanam Earth Movers - Premier JCB hire, excavator rental, bulldozer hire, site preparation, and building materials supply in Thrissur, Kerala. Call +91 9496697937.',
+      about: 'Discover our 15+ years of operational excellence in earthmoving, certified equipment operators, and company-owned heavy machinery fleet based in Thrissur, Kerala.',
+      services: 'Specialized earthmoving, precision trenching, foundation excavation, building demolition, road construction support, and certified M-Sand & aggregates supply.',
+      machinery: 'Explore our modern fleet of JCB 3DX EcoMAX, Hitachi ZX210 heavy excavators, mini excavators, rock breakers, and 10-wheel tipper dump trucks for hire.',
+      projects: 'View our completed earthmoving, land clearing, basement excavation, and infrastructure supply projects across Thrissur and Central Kerala.',
+      contact: 'Get in touch with Sannidhanam Earth Movers at KM Complex, SM Junction, Thrissur. Call +91 9496697937 / +91 9846882822 or chat on WhatsApp.'
+    };
+
+    document.title = metaTitles[currentPage] || metaTitles.home;
+    const metaDescTag = document.querySelector('meta[name="description"]');
+    if (metaDescTag) {
+      metaDescTag.setAttribute('content', metaDescriptions[currentPage] || metaDescriptions.home);
+    }
+  }, [currentPage]);
+
   const handleNavigate = (page: PageRoute, targetSectionId?: string) => {
     setCurrentPage(page);
     if (targetSectionId) {

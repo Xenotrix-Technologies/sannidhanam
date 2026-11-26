@@ -152,7 +152,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-charcoal-800 mt-2">
+              <div className="px-6 py-3.5 flex items-center justify-between gap-3 border-t border-charcoal-800">
                 <button
                   onClick={() => onOpenQuoteModal(`${machine.name} (${machine.model})`)}
                   className="flex-1 py-2.5 px-3 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-yellow-sm"
@@ -165,7 +165,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
                   href={getMachineryWhatsAppUrl(machine.name, machine.model)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+                  className="p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center justify-center shrink-0"
                   title="Enquire on WhatsApp"
                   aria-label={`Enquire about ${machine.name} on WhatsApp`}
                 >

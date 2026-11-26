@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, Clock, ArrowUpRight, ShieldCheck, Mail } from 'lucide-react';
+import { Phone, MapPin, Clock, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_DATA, BUILDING_MATERIALS } from '../../data/companyData';
 import { PageRoute } from '../../types';
 
@@ -104,15 +104,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                 { name: 'Services Directory', route: 'services' as PageRoute },
                 { name: 'Machinery Fleet', route: 'machinery' as PageRoute },
                 { name: 'Featured Projects', route: 'projects' as PageRoute },
+                { name: 'Frequently Asked (FAQ)', route: 'home' as PageRoute, sectionId: 'faq' },
                 { name: 'Contact & Booking', route: 'contact' as PageRoute },
               ].map((link) => (
-                <li key={link.route}>
+                <li key={link.name}>
                   <button
                     onClick={() => {
-                      onNavigate(link.route);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      if (link.sectionId) {
+                        onNavigate(link.route, link.sectionId);
+                      } else {
+                        onNavigate(link.route);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
                     }}
-                    className="hover:text-yellow text-charcoal-400 transition-colors flex items-center gap-1.5"
+                    className="hover:text-yellow text-charcoal-400 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span className="text-yellow text-base leading-none">›</span>
                     <span>{link.name}</span>
@@ -187,12 +192,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                   <Phone className="w-3.5 h-3.5 text-yellow shrink-0" />
                   <a href={`tel:${COMPANY_INFO.secondaryPhoneRaw}`} className="hover:text-yellow text-charcoal-300">
                     {COMPANY_INFO.secondaryPhone}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-yellow shrink-0" />
-                  <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-yellow text-charcoal-400">
-                    {COMPANY_INFO.email}
                   </a>
                 </div>
               </div>
