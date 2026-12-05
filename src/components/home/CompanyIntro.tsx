@@ -50,18 +50,18 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
           {/* Right: Copy & Company Value Pillars (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
-                <span className="w-2.5 h-2.5 rounded bg-yellow-500"></span>
-                <span>Company Introduction</span>
+              <div className="inline-flex items-center gap-2 text-water-700 font-heading font-black uppercase tracking-widest text-xs">
+                <span className="w-2.5 h-2.5 rounded bg-water-500"></span>
+                <span>About Sannidhanam Traders</span>
               </div>
               <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase text-charcoal-800 tracking-tight leading-[1.05]">
-                Heavy Power Built On Unwavering Reliability
+                Dependable Water Supply, Machinery &amp; Site Solutions
               </h2>
-              <div className="w-16 h-1.5 bg-yellow rounded-full"></div>
+              <div className="w-16 h-1.5 bg-water-500 rounded-full"></div>
             </div>
 
             <p className="text-base sm:text-lg text-charcoal-500 leading-relaxed">
-              Established with a clear mission to provide contractors and property owners with high-performing heavy machinery and timely quarry materials, <strong>Sannidhanam Earth Movers</strong> has grown into one of Thrissur's premier earthmoving operations.
+              Based at Moorthys complex, SM Junction in Thrissur, <strong>Sannidhanam Traders</strong> supports builders, homes, and businesses with reliable <strong>Construction Water Supply</strong>, <strong>Drinking Water Supply</strong>, heavy earthmoving equipment hire, and direct building material deliveries.
             </p>
 
             <p className="text-sm sm:text-base text-charcoal-400 leading-relaxed">
