@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, MessageSquare, ShieldCheck, Gauge, Wrench, Check, Clock } from 'lucide-react';
 import { MACHINERY_DATA } from '../data/companyData';
-import { getMachineryWhatsAppUrl } from '../utils/whatsapp';
+import { getMachineryWhatsAppUrl, getWhatsAppUrl } from '../utils/whatsapp';
 
 interface MachineryPageProps {
   onOpenQuoteModal: (initialMachine?: string) => void;
@@ -9,6 +9,23 @@ interface MachineryPageProps {
 
 export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (rawHash) {
+      const match = rawHash.match(/#([a-zA-Z0-9-]+)$/);
+      if (match && match[1] && match[1] !== 'machinery') {
+        const targetId = match[1];
+        const timer = setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, []);
 
   const filtered = activeCategory === 'all'
     ? MACHINERY_DATA
@@ -55,6 +72,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
               { id: 'backhoe', label: 'JCB Backhoe Loaders' },
               { id: 'excavator', label: 'Tracked Excavators' },
               { id: 'bulldozer', label: 'Heavy Bulldozers' },
+              { id: 'skid', label: 'Skid Machine' },
               { id: 'breaker', label: 'Rock Breakers' },
               { id: 'tipper', label: 'Tippers & Dumpers' },
             ].map((tab) => (
@@ -74,10 +92,24 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
 
           {/* Machinery Cards */}
           <div className="space-y-12">
-            {filtered.map((machine) => (
+            {filtered.map((machine) => {
+              const hasNumericSpecs = Boolean(
+                machine.specs.operatingWeight ||
+                  machine.specs.enginePower ||
+                  machine.specs.bucketCapacity ||
+                  machine.specs.maxDigDepth ||
+                  machine.specs.bladeCapacity ||
+                  machine.specs.payloadCapacity
+              );
+              const whatsappHref = machine.customWhatsAppMessage
+                ? getWhatsAppUrl(machine.customWhatsAppMessage)
+                : getMachineryWhatsAppUrl(machine.name, machine.model);
+
+              return (
               <div
                 key={machine.id}
-                className="bg-white rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-6 sm:p-8"
+                id={machine.id}
+                className="scroll-mt-28 bg-white rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-6 sm:p-8 target:ring-4 target:ring-yellow/80 target:border-yellow"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Left: Image (5 cols) */}
@@ -122,9 +154,10 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                     <div className="p-4 rounded-xl bg-charcoal-50 border border-charcoal-200">
                       <h4 className="font-heading font-bold uppercase text-xs text-charcoal-700 tracking-wider mb-2.5 flex items-center gap-1.5">
                         <Gauge className="w-4 h-4 text-yellow-600" />
-                        <span>Technical Machine Specifications</span>
+                        <span>{hasNumericSpecs ? 'Technical Machine Specifications' : 'Equipment Deployment Overview'}</span>
                       </h4>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                      {hasNumericSpecs && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-2.5">
                         {machine.specs.operatingWeight && (
                           <div className="bg-white p-2.5 rounded border border-charcoal-100">
                             <span className="text-[10px] text-charcoal-400 font-heading uppercase block">Weight:</span>
@@ -162,8 +195,9 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                           </div>
                         )}
                       </div>
+                      )}
 
-                      <div className="pt-2.5 mt-2.5 border-t border-charcoal-200 flex items-center gap-1.5 text-xs text-charcoal-700 font-medium">
+                      <div className={`${hasNumericSpecs ? 'pt-2.5 border-t border-charcoal-200' : ''} flex items-center gap-1.5 text-xs text-charcoal-700 font-medium`}>
                         <ShieldCheck className="w-4 h-4 text-yellow-600 shrink-0" />
                         <span>{machine.specs.operatorType}</span>
                       </div>
@@ -183,7 +217,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                     <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-charcoal-100">
                       <div className="flex items-center gap-1 text-xs text-charcoal-400">
                         <Clock className="w-3.5 h-3.5 text-yellow-600 shrink-0" />
-                        <span>Hire Modes: Hourly, Daily Shift, Weekly &amp; Monthly Contracts</span>
+                        <span>Hire Modes: {machine.rentalTypes.join(', ')}</span>
                       </div>
 
                       <div className="flex items-center gap-3">
@@ -196,7 +230,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                         </button>
 
                         <a
-                          href={getMachineryWhatsAppUrl(machine.name, machine.model)}
+                          href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
@@ -209,7 +243,8 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

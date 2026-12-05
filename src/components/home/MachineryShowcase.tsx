@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
 import { MACHINERY_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
-import { getMachineryWhatsAppUrl } from '../../utils/whatsapp';
+import { getMachineryWhatsAppUrl, getWhatsAppUrl } from '../../utils/whatsapp';
 
 interface MachineryShowcaseProps {
   onNavigate: (page: PageRoute) => void;
@@ -13,7 +13,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
   onNavigate,
   onOpenQuoteModal,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'excavator' | 'backhoe' | 'bulldozer' | 'tipper'>('all');
+  const [filter, setFilter] = useState<'all' | 'excavator' | 'backhoe' | 'bulldozer' | 'tipper' | 'skid'>('all');
 
   const filteredMachines = filter === 'all'
     ? MACHINERY_DATA
@@ -59,6 +59,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
             { id: 'backhoe', label: 'JCB Backhoe Loaders' },
             { id: 'excavator', label: 'Tracked Excavators (Mini & Heavy)' },
             { id: 'bulldozer', label: 'Bulldozers' },
+            { id: 'skid', label: 'Skid Machine' },
             { id: 'tipper', label: 'Tippers & Dumpers' },
           ].map((tab) => (
             <button
@@ -116,32 +117,41 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
 
                   {/* Specs Quick Box */}
                   <div className="p-3.5 rounded-lg bg-charcoal-800/80 border border-charcoal-700 text-xs space-y-2">
-                    <div className="grid grid-cols-2 gap-2 text-charcoal-300">
-                      {machine.specs.operatingWeight && (
-                        <div>
-                          <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Weight:</span>
-                          <span className="font-semibold text-white">{machine.specs.operatingWeight}</span>
-                        </div>
-                      )}
-                      {machine.specs.enginePower && (
-                        <div>
-                          <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Power:</span>
-                          <span className="font-semibold text-white">{machine.specs.enginePower}</span>
-                        </div>
-                      )}
-                      {machine.specs.bucketCapacity && (
-                        <div>
-                          <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Bucket:</span>
-                          <span className="font-semibold text-white">{machine.specs.bucketCapacity}</span>
-                        </div>
-                      )}
-                      {machine.specs.maxDigDepth && (
-                        <div>
-                          <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Max Dig:</span>
-                          <span className="font-semibold text-white">{machine.specs.maxDigDepth}</span>
-                        </div>
-                      )}
-                    </div>
+                    {(machine.specs.operatingWeight ||
+                      machine.specs.enginePower ||
+                      machine.specs.bucketCapacity ||
+                      machine.specs.maxDigDepth) ? (
+                      <div className="grid grid-cols-2 gap-2 text-charcoal-300">
+                        {machine.specs.operatingWeight && (
+                          <div>
+                            <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Weight:</span>
+                            <span className="font-semibold text-white">{machine.specs.operatingWeight}</span>
+                          </div>
+                        )}
+                        {machine.specs.enginePower && (
+                          <div>
+                            <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Power:</span>
+                            <span className="font-semibold text-white">{machine.specs.enginePower}</span>
+                          </div>
+                        )}
+                        {machine.specs.bucketCapacity && (
+                          <div>
+                            <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Bucket:</span>
+                            <span className="font-semibold text-white">{machine.specs.bucketCapacity}</span>
+                          </div>
+                        )}
+                        {machine.specs.maxDigDepth && (
+                          <div>
+                            <span className="text-[10px] text-charcoal-400 uppercase font-heading block">Max Dig:</span>
+                            <span className="font-semibold text-white">{machine.specs.maxDigDepth}</span>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-charcoal-300 leading-relaxed">
+                        {machine.tagline}
+                      </div>
+                    )}
 
                     <div className="pt-2 border-t border-charcoal-700/60 flex items-center gap-1.5 text-[11px] text-yellow">
                       <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -162,7 +172,11 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
                 </button>
 
                 <a
-                  href={getMachineryWhatsAppUrl(machine.name, machine.model)}
+                  href={
+                    machine.customWhatsAppMessage
+                      ? getWhatsAppUrl(machine.customWhatsAppMessage)
+                      : getMachineryWhatsAppUrl(machine.name, machine.model)
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center justify-center shrink-0"

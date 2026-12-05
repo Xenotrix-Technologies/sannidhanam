@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Phone, MessageSquare, MapPin, Clock, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS } from '../data/companyData';
+import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../data/companyData';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export const ContactPage: React.FC = () => {
@@ -8,7 +8,7 @@ export const ContactPage: React.FC = () => {
     name: '',
     phone: '',
     email: '',
-    service: 'JCB 3DX Backhoe Loader',
+    service: 'JCB Backhoe Loader (3DX EcoMAX Super)',
     location: '',
     duration: 'Daily Shift (8 Hours)',
     message: '',
@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
   };
 
   const handleWhatsAppSend = () => {
-    const formatted = `*NEW CONTACT FORM ENQUIRY*%0A%0A*Name:* ${formData.name || 'Site Client'}%0A*Phone:* ${formData.phone}%0A*Email:* ${formData.email || 'None'}%0A*Required Machine/Service:* ${formData.service}%0A*Site Location:* ${formData.location || 'Thrissur / Kerala'}%0A*Duration:* ${formData.duration}%0A*Message:* ${formData.message || 'Please provide rates and mobilization schedule.'}`;
+    const formatted = `*NEW CONTACT FORM ENQUIRY*\n\n*Name:* ${formData.name || 'Site Client'}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email || 'None'}\n*Required Service/Equipment:* ${formData.service}\n*Site Location:* ${formData.location || 'Thrissur / Kerala'}\n*Duration / Schedule:* ${formData.duration}\n*Message:* ${formData.message || 'Please provide rates and delivery schedule.'}`;
     window.open(getWhatsAppUrl(formatted), '_blank');
   };
 
@@ -296,6 +296,13 @@ export const ContactPage: React.FC = () => {
                             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
                           >
+                            <optgroup label="Water Supply Services">
+                              {WATER_SUPPLY_DATA.map((w) => (
+                                <option key={w.id} value={w.title}>
+                                  {w.title}
+                                </option>
+                              ))}
+                            </optgroup>
                             <optgroup label="Machinery Fleet">
                               {MACHINERY_DATA.map((m) => (
                                 <option key={m.id} value={`${m.name} (${m.model})`}>
@@ -310,7 +317,7 @@ export const ContactPage: React.FC = () => {
                                 </option>
                               ))}
                             </optgroup>
-                            <optgroup label="Quarry Building Materials">
+                            <optgroup label="Building Materials, Aggregates &amp; Red Soil">
                               {BUILDING_MATERIALS.map((mat) => (
                                 <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
                                   {mat.name}
@@ -334,6 +341,8 @@ export const ContactPage: React.FC = () => {
                             <option value="Weekly Hire (7 Days)">Weekly Hire (7 Days)</option>
                             <option value="Monthly Lease">Monthly Project Lease</option>
                             <option value="Lump Sum Work">Turnkey Contract Work</option>
+                            <option value="Single Tanker Load">Single Water Tanker Load</option>
+                            <option value="Recurring Water Tanker Supply">Recurring Bulk Water Supply</option>
                           </select>
                         </div>
                       </div>

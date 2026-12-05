@@ -1,4 +1,38 @@
-export type PageRoute = 'home' | 'about' | 'services' | 'machinery' | 'projects' | 'contact';
+export type PageRoute = 'home' | 'about' | 'services' | 'water-supply' | 'machinery' | 'projects' | 'contact';
+
+export interface WaterSupplyItem {
+  id: 'construction-water' | 'drinking-water';
+  title: string;
+  shortTitle: string;
+  badge: string;
+  tagline: string;
+  shortDesc: string;
+  fullDesc: string;
+  image: string;
+  imageAlt: string;
+  enquiryButtonLabel: string;
+  whatsappServiceName: string;
+  tankerType: string;
+  highlights: string[];
+  applications: string[];
+  deliveryCapacityOptions: string[];
+}
+
+export interface FeaturedServiceCardItem {
+  id: 'construction-water' | 'drinking-water' | 'skid-machine' | 'red-soil';
+  title: string;
+  categoryLabel: string;
+  badge: string;
+  tagline: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  modalValue: string;
+  whatsappUrl: string;
+  targetRoute: PageRoute;
+  targetSectionId?: string;
+}
 
 export interface ServiceItem {
   id: string;
@@ -17,12 +51,13 @@ export interface MachineryItem {
   id: string;
   name: string;
   model: string;
-  category: 'excavator' | 'backhoe' | 'bulldozer' | 'tipper' | 'breaker';
+  category: 'excavator' | 'backhoe' | 'bulldozer' | 'tipper' | 'breaker' | 'skid';
   tagline: string;
   description: string;
   image: string;
   available: boolean;
   rentalTypes: string[];
+  customWhatsAppMessage?: string;
   specs: {
     operatingWeight?: string;
     enginePower?: string;
@@ -30,7 +65,7 @@ export interface MachineryItem {
     maxDigDepth?: string;
     bladeCapacity?: string;
     payloadCapacity?: string;
-    operatorType: 'Certified Operator Included' | 'Dry/Wet Hire Available';
+    operatorType: 'Certified Operator Included' | 'Dry/Wet Hire Available' | 'Operator & Site Support Available';
   };
   features: string[];
 }
@@ -51,11 +86,16 @@ export interface MaterialItem {
   id: string;
   name: string;
   category: string;
+  stockLabel?: string;
   description: string;
   image: string;
+  imageAlt?: string;
   icon?: string;
   applications: string;
-  deliveryUnits: string[];
+  deliveryUnits?: string[];
+  bulkSupplyNote?: string;
+  customWhatsAppMessage?: string;
+  showQuoteButton?: boolean;
 }
 
 export interface TestimonialItem {
@@ -91,6 +131,6 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  category: 'Machinery' | 'Materials' | 'Services' | 'Booking';
+  category: 'Machinery' | 'Materials' | 'Services' | 'Water Supply' | 'Booking';
 }
 

@@ -27,3 +27,16 @@ export function getProjectWhatsAppUrl(projectTitle: string): string {
   return getWhatsAppUrl(message);
 }
 
+export function getWaterSupplyWhatsAppUrl(waterServiceName: string, capacity?: string): string {
+  const message = `Hello Sannidhanam Traders, I would like to enquire about *${waterServiceName}* (Water Tanker Delivery Service)${capacity ? ` - Preferred Load: ${capacity}` : ''}. Please share availability, tanker pricing, and delivery timings for my location.`;
+  return getWhatsAppUrl(message);
+}
+
+export function getRedSoilWhatsAppUrl(): string {
+  return getWhatsAppUrl('Hi, I would like to enquire about red soil supply.');
+}
+
+export function getSkidMachineWhatsAppUrl(): string {
+  return getWhatsAppUrl('Hi, I would like to enquire about hiring a skid machine.');
+}
+

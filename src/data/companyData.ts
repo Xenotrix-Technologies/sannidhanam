@@ -1,8 +1,10 @@
-import { ServiceItem, MachineryItem, ProjectItem, MaterialItem, TestimonialItem, StatItem, FaqItem } from '../types';
+import { ServiceItem, MachineryItem, ProjectItem, MaterialItem, TestimonialItem, StatItem, FaqItem, WaterSupplyItem, FeaturedServiceCardItem } from '../types';
 
 export const COMPANY_INFO = {
   name: 'Sannidhanam Earth Movers',
   shortName: 'Sannidhanam',
+  tradingDivision: 'Sannidhanam Traders',
+  tradingWebsite: 'https://sannidhanamtraders.in',
   tagline: 'POWERING PROJECTS. MOVING THE EARTH.',
   subTagline: 'Trusted Heavy Machinery Hire, Excavation & Building Materials Supply across Thrissur and Central Kerala.',
   primaryPhone: '+91 9496697937',
@@ -13,13 +15,13 @@ export const COMPANY_INFO = {
   email: 'info@sannidhanamearthmovers.com',
   address: {
     room: 'Ground Floor, Room No. 3',
-    building: 'KM Complex, SM Junction',
+    building: 'Moorthys complex, SM Junction',
     city: 'Thrissur',
     state: 'Kerala',
     pincode: '680588',
-    full: 'Ground Floor, Room No. 3, KM Complex, SM Junction, Thrissur, Kerala – 680588',
+    full: 'Ground Floor, Room No. 3, Moorthys complex, SM Junction, Thrissur, Kerala – 680588',
   },
-  googleMapsUrl: 'https://maps.google.com/?q=KM+Complex+SM+Junction+Thrissur+Kerala+680588',
+  googleMapsUrl: 'https://maps.google.com/?q=Moorthys+complex+SM+Junction+Thrissur+Kerala+680588',
   workingHours: 'Open 7 Days a Week (6:00 AM - 9:00 PM)',
   operatingDays: 'Sunday through Monday (7 Days Operational)',
   stats: {
@@ -372,6 +374,27 @@ export const MACHINERY_DATA: MachineryItem[] = [
       'GPS tracked for real-time dispatch updates',
       'Compact mini-tippers available for narrow Kerala residential lanes'
     ]
+  },
+  {
+    id: 'skid-machine',
+    name: 'Skid Machine Available for Hire',
+    model: 'Compact Skid-Steer Loader',
+    category: 'skid',
+    tagline: 'Agile Skid Machine for Site Clearing, Grading & Material Handling',
+    description: 'Sannidhanam Traders provides skid machine hire for construction work, soil shifting, site clearing, grading, and loader tasks in compact areas based on your project requirements.',
+    image: '/services/skid-machine-hire.jpg',
+    available: true,
+    rentalTypes: ['Hourly Hire', 'Daily Shift', 'Project Contract'],
+    customWhatsAppMessage: 'Hi, I would like to enquire about hiring a skid machine.',
+    specs: {
+      operatorType: 'Operator & Site Support Available'
+    },
+    features: [
+      'Compact footprint for confined residential & urban work zones',
+      'Ideal for red soil shifting, grading, leveling & debris clearing',
+      'Agile loading support where larger earthmovers face tight access',
+      'Reliable hire scheduling based on your project duration'
+    ]
   }
 ];
 
@@ -383,7 +406,7 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'High-density natural hard granite quarry stones for solid basement foundations, retaining walls, and slope protection.',
     image: '/materials/rocks.jpg',
     applications: 'Foundation masonry, boundary retaining walls, well-lining, and revetments.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
   },
   {
     id: 'crushed-metals',
@@ -392,7 +415,7 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'Machine-crushed angular blue granite metal offering superior interlocking strength for structural R.C.C. beams, slabs, and columns.',
     image: '/materials/crushed-metals.jpg',
     applications: 'Roof slabs, beams, bridge decks, heavy industrial concrete floors, and road WMM.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
   },
   {
     id: 'baby-metals',
@@ -401,7 +424,7 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'Precisely screened small-size angular aggregates for specialized thin-section concrete elements, hollow blocks, and lintels.',
     image: '/materials/baby-metals.jpg',
     applications: 'Precast concrete, lintels, sunshades, interlocking paver base, and drainage gravel.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
   },
   {
     id: 'm-sand',
@@ -410,7 +433,7 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'Double-washed, cube-shaped manufactured sand engineered to replace river sand for high-strength concrete works with zero silt.',
     image: '/materials/m-sand.jpg',
     applications: 'Ready-mix concrete, brick laying mortar, column casting, and structural footings.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
   },
   {
     id: 'p-sand',
@@ -419,7 +442,7 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'Micro-filtered super fine sand providing an exceptionally smooth, crack-free finish for wall and ceiling plastering.',
     image: '/materials/p-sand.jpg',
     applications: 'Internal wall plastering, exterior facade plastering, and architectural moldings.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
   },
   {
     id: 'slurry',
@@ -428,7 +451,20 @@ export const BUILDING_MATERIALS: MaterialItem[] = [
     description: 'Consistent fine material mix designed for specialized soil compaction, pipe bedding, and agricultural soil balancing.',
     image: '/materials/slurry.jpg',
     applications: 'Utility pipe bedding, specialized sub-fill, brick manufacture, and landscape backfilling.',
-    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units']
+    deliveryUnits: ['1 Unit', '2 Units', '3 Units', '5 Units', '9 Units']
+  },
+  {
+    id: 'red-soil',
+    name: 'Red Soil Available',
+    category: 'Bulk Red Soil Supply',
+    stockLabel: 'Red Soil Supply',
+    description: 'Sannidhanam Traders provides red soil for construction, landscaping, gardening, land filling, and other suitable requirements. Contact us for red soil supply based on your quantity and delivery needs.',
+    image: '/services/red-soil-supply.jpg',
+    imageAlt: 'Natural red soil stockpile and dump tipper truck unloading bulk red soil at a land development site',
+    applications: 'Construction, landscaping, gardening, land filling, and land development.',
+    bulkSupplyNote: 'Bulk red soil supply arranged based on your quantity and delivery needs.',
+    customWhatsAppMessage: 'Hi, I would like to enquire about red soil supply.',
+    showQuoteButton: true
   }
 ];
 
@@ -626,7 +662,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     id: 'faq-4',
     question: 'Which locations in Kerala do you serve?',
-    answer: 'Our headquarters and machinery yard are based at SM Junction, Thrissur (KM Complex). We actively serve Thrissur Town, Wadakkanchery, Chelakkara, Ollur, Kunnamkulam, Guruvayur, Chalakudy, Irinjalakuda, Kodungallur, and neighboring areas across Central Kerala. Large-scale infrastructure contracts can be deployed throughout Kerala.',
+    answer: 'Our headquarters and machinery yard are based at SM Junction, Thrissur (Moorthys Complex). We actively serve Thrissur Town, Wadakkanchery, Chelakkara, Ollur, Kunnamkulam, Guruvayur, Chalakudy, Irinjalakuda, Kodungallur, and neighboring areas across Central Kerala. Large-scale infrastructure contracts can be deployed throughout Kerala.',
     category: 'Services'
   },
   {
@@ -649,9 +685,176 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     id: 'faq-8',
+    question: 'Do you provide construction water supply and drinking water tanker services?',
+    answer: 'Yes. Through Sannidhanam Traders, we provide dedicated bulk water delivery services for both construction sites (concrete mixing, curing, plastering, and site works) and clean drinking water supply for homes, offices, shops, commercial establishments, and bulk events across Thrissur & Kerala.',
+    category: 'Water Supply'
+  },
+  {
+    id: 'faq-9',
+    question: 'Are separate tankers used for drinking water and construction water delivery?',
+    answer: 'Yes, strictly separate tanker vehicles are maintained. Drinking water orders are delivered exclusively via clean, sanitized food-grade/potable water tankers focused on safe and suitable drinking water quality, while heavy utility water tankers handle construction site bulk supply.',
+    category: 'Water Supply'
+  },
+  {
+    id: 'faq-10',
+    question: 'Can I order bulk red soil or hire a skid machine through Sannidhanam Traders?',
+    answer: 'Yes. Sannidhanam Traders supplies natural red soil for construction, landscaping, gardening, land filling, and land development based on your quantity and delivery needs, and also offers compact skid machine hire for construction and soil handling work.',
+    category: 'Services'
+  },
+  {
+    id: 'faq-11',
     question: 'How can I book a machine or request a site assessment quote?',
     answer: 'You can call our direct phone lines at +91 9496697937 or +91 9846882822, click the WhatsApp button on our website for an instant chat with our dispatch desk, or submit an enquiry through our online quote form. We provide quick site evaluations and upfront quotations.',
     category: 'Booking'
+  }
+];
+
+export const WATER_SUPPLY_DATA: WaterSupplyItem[] = [
+  {
+    id: 'construction-water',
+    title: 'Construction Water Supply',
+    shortTitle: 'Construction Water Supply',
+    badge: 'Site Bulk Tankers',
+    tagline: 'Dependable Water Delivery for Building & Infrastructure Projects',
+    shortDesc: 'Timely bulk water tanker supply for residential and commercial construction sites — ideal for concrete mixing, structural curing, plastering, and project requirements.',
+    fullDesc: 'Maintain uninterrupted work progress on every job site with dedicated bulk water tanker delivery from Sannidhanam Traders. We supply clean construction-grade water directly to building sites, sump tanks, and mixing drums to support residential homes, high-rise apartments, and large commercial projects.',
+    image: '/water/construction-water-supply.jpg',
+    imageAlt: 'Water tanker delivering bulk construction water at a building project site for concrete mixing and curing',
+    enquiryButtonLabel: 'Enquire About Construction Water',
+    whatsappServiceName: 'Construction Water Supply',
+    tankerType: 'Dedicated High-Volume Construction Water Tankers',
+    highlights: [
+      'Water supply for construction sites and building projects',
+      'Supply water for residential and commercial construction',
+      'Water for concrete mixing, curing, plastering, and other construction activities',
+      'Bulk water supply based on project requirements',
+      'Reliable and timely water delivery'
+    ],
+    applications: [
+      'Concrete batching & slab curing water',
+      'Brickwork masonry & wall plastering works',
+      'Dust suppression on excavation & road sites',
+      'Bulk site sump & overhead tank refilling'
+    ],
+    deliveryCapacityOptions: ['6,000 L Tanker', '12,000 L Tanker', '20,000+ L Bulk Load', 'Scheduled Site Contract']
+  },
+  {
+    id: 'drinking-water',
+    title: 'Drinking Water Supply',
+    shortTitle: 'Drinking Water Supply',
+    badge: 'Clean & Hygienic Supply',
+    tagline: 'Clean, Safe Potable Water Delivery for Homes, Businesses & Events',
+    shortDesc: 'Hygienic drinking water supply delivered cleanly to homes, offices, shops, commercial establishments, and bulk water requirements for functions and events.',
+    fullDesc: 'Sannidhanam Traders ensures reliable doorstep delivery of clean drinking water strictly transported in dedicated, sanitized water tankers. Whether filling household sumps during summer shortages or fulfilling continuous commercial and event demands, we prioritize purity, hygiene, and punctual delivery.',
+    image: '/water/drinking-water-supply.jpg',
+    imageAlt: 'Clean stainless steel drinking water tanker truck supplying clean potable water to homes and commercial buildings',
+    enquiryButtonLabel: 'Enquire About Drinking Water',
+    whatsappServiceName: 'Drinking Water Supply',
+    tankerType: 'Sanitized Stainless & Potable Drinking Water Tankers',
+    highlights: [
+      'Drinking water supply for homes, offices, shops, and commercial establishments',
+      'Bulk drinking water requirements for events and other purposes',
+      'Convenient water delivery based on customer requirements',
+      'Focus on clean and suitable water for drinking purposes'
+    ],
+    applications: [
+      'Residential houses, villas & housing apartments',
+      'Offices, retail shops, restaurants & hotels',
+      'Weddings, religious festivals & community events',
+      'Hospitals, schools & commercial complexes'
+    ],
+    deliveryCapacityOptions: ['3,000 L Tanker', '6,000 L Tanker', '12,000 L Tanker', 'Regular Customer Schedule']
+  }
+];
+
+export const FOUR_MAIN_SERVICES: FeaturedServiceCardItem[] = [
+  {
+    id: 'construction-water',
+    title: 'Construction Water Supply',
+    categoryLabel: 'Water Tanker Services',
+    badge: 'Construction Water',
+    tagline: 'Building & Site Tankers',
+    description:
+      'Reliable bulk water supply for residential and commercial construction sites — ideal for concrete mixing, curing, plastering, and project requirements.',
+    image: '/water/construction-water-supply.jpg',
+    imageAlt:
+      'Water tanker delivering bulk construction water at a building construction site for concrete mixing and curing',
+    highlights: [
+      'Construction sites & building projects',
+      'Concrete mixing, curing & plastering',
+      'Bulk supply on project requirements'
+    ],
+    modalValue: 'Construction Water Supply',
+    whatsappUrl:
+      'https://wa.me/919496697937?text=Hello%20Sannidhanam%20Traders%2C%20I%20would%20like%20to%20enquire%20about%20Construction%20Water%20Supply.',
+    targetRoute: 'water-supply',
+    targetSectionId: 'construction-water'
+  },
+  {
+    id: 'drinking-water',
+    title: 'Drinking Water Supply',
+    categoryLabel: 'Potable Water Tankers',
+    badge: 'Drinking Water',
+    tagline: 'Homes, Offices & Events',
+    description:
+      'Clean, suitable drinking water supply for homes, offices, shops, commercial establishments, and bulk water requirements for events.',
+    image: '/water/drinking-water-supply.jpg',
+    imageAlt:
+      'Stainless steel drinking water tanker truck delivering clean drinking water to homes and commercial establishments',
+    highlights: [
+      'Homes, offices, shops & commercial use',
+      'Bulk drinking water for events',
+      'Clean tankers & timely delivery'
+    ],
+    modalValue: 'Drinking Water Supply',
+    whatsappUrl:
+      'https://wa.me/919496697937?text=Hello%20Sannidhanam%20Traders%2C%20I%20would%20like%20to%20enquire%20about%20Drinking%20Water%20Supply.',
+    targetRoute: 'water-supply',
+    targetSectionId: 'drinking-water'
+  },
+  {
+    id: 'skid-machine',
+    title: 'Skid Machine Available for Hire',
+    categoryLabel: 'Equipment Hire',
+    badge: 'Skid Machine Hire',
+    tagline: 'Compact Loader Hire',
+    description:
+      'Skid machine available for hire for compact site clearing, leveling, soil shifting, material loading, and tight-access construction work.',
+    image: '/services/skid-machine-hire.jpg',
+    imageAlt:
+      'Compact yellow skid machine loader working on soil leveling at a construction site',
+    highlights: [
+      'Site clearing & precision leveling',
+      'Soil shifting & material handling',
+      'Fits tight construction spaces'
+    ],
+    modalValue: 'Skid Machine Available for Hire (Compact Skid-Steer Loader)',
+    whatsappUrl:
+      'https://wa.me/919496697937?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20hiring%20a%20skid%20machine.',
+    targetRoute: 'machinery',
+    targetSectionId: 'skid-machine'
+  },
+  {
+    id: 'red-soil',
+    title: 'Red Soil Available',
+    categoryLabel: 'Red Soil Supply',
+    badge: 'Bulk Red Soil Supply',
+    tagline: 'Red Soil Supply',
+    description:
+      'Sannidhanam Traders provides red soil for construction, landscaping, gardening, land filling, and other suitable requirements. Contact us for red soil supply based on your quantity and delivery needs.',
+    image: '/services/red-soil-supply.jpg',
+    imageAlt:
+      'Natural red soil stockpile and dump truck delivering bulk red soil for construction, landscaping, and land filling',
+    highlights: [
+      'Bulk red soil supply available',
+      'Construction & land development',
+      'Landscaping & gardening works'
+    ],
+    modalValue: 'Materials Supply: Red Soil Available',
+    whatsappUrl:
+      'https://wa.me/919496697937?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20red%20soil%20supply.',
+    targetRoute: 'services',
+    targetSectionId: 'red-soil'
   }
 ];
 

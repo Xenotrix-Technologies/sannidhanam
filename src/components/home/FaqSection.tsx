@@ -11,7 +11,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
   const [openId, setOpenId] = useState<string | null>('faq-1');
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
-  const categories = ['All', 'Machinery', 'Materials', 'Services', 'Booking'];
+  const categories = ['All', 'Machinery', 'Materials', 'Water Supply', 'Services', 'Booking'];
 
   const filteredFaqs = activeCategory === 'All'
     ? FAQS_DATA

@@ -7,6 +7,7 @@ import { ImageLightbox } from './components/common/ImageLightbox';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { WaterSupplyPage } from './pages/WaterSupplyPage';
 import { MachineryPage } from './pages/MachineryPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ContactPage } from './pages/ContactPage';
@@ -38,7 +39,7 @@ export const App: React.FC = () => {
       const routeCandidate = parts[0] as PageRoute;
       const sectionId = parts[1];
 
-      const validRoutes: PageRoute[] = ['home', 'about', 'services', 'machinery', 'projects', 'contact'];
+      const validRoutes: PageRoute[] = ['home', 'about', 'services', 'water-supply', 'machinery', 'projects', 'contact'];
       if (validRoutes.includes(routeCandidate)) {
         setCurrentPage(routeCandidate);
         if (sectionId) {
@@ -55,21 +56,23 @@ export const App: React.FC = () => {
   // Dynamic SEO Page Title & Meta Description update
   useEffect(() => {
     const metaTitles: Record<PageRoute, string> = {
-      home: 'Sannidhanam Earth Movers | Heavy Equipment Hire, Earthmoving & Building Materials in Thrissur, Kerala',
-      about: 'About Us | Sannidhanam Earth Movers - 15+ Years Earthmoving Heritage in Thrissur, Kerala',
-      services: 'Earthmoving & Construction Services | JCB Hire, Excavation, Demolition & Materials in Thrissur',
+      home: 'Sannidhanam Earth Movers & Traders | Water Supply, Skid Machine Hire, Red Soil Supply & Heavy Equipment',
+      about: 'About Us | Sannidhanam Earth Movers & Traders - 15+ Years Excellence in Thrissur, Kerala',
+      services: 'Services | Red Soil Supply, Skid Machine Hire, Water Supply, Excavation & Quarry Materials',
+      'water-supply': 'Water Supply Services | Construction Water & Drinking Water Tanker Delivery - Sannidhanam Traders',
       machinery: 'Heavy Machinery Fleet | JCB 3DX, Hitachi Excavators, Rock Breakers & Dozers for Rent',
       projects: 'Project Portfolio & Work Gallery | Sannidhanam Earth Movers Thrissur, Kerala',
-      contact: 'Contact Sannidhanam Earth Movers | SM Junction, Thrissur, Kerala - Call +91 9496697937'
+      contact: 'Contact Sannidhanam Earth Movers & Traders | SM Junction, Thrissur, Kerala - Call +91 9496697937'
     };
 
     const metaDescriptions: Record<PageRoute, string> = {
-      home: 'Sannidhanam Earth Movers - Premier JCB hire, excavator rental, bulldozer hire, site preparation, and building materials supply in Thrissur, Kerala. Call +91 9496697937.',
-      about: 'Discover our 15+ years of operational excellence in earthmoving, certified equipment operators, and company-owned heavy machinery fleet based in Thrissur, Kerala.',
-      services: 'Specialized earthmoving, precision trenching, foundation excavation, building demolition, road construction support, and certified M-Sand & aggregates supply.',
-      machinery: 'Explore our modern fleet of JCB 3DX EcoMAX, Hitachi ZX210 heavy excavators, mini excavators, rock breakers, and 10-wheel tipper dump trucks for hire.',
+      home: 'Sannidhanam Earth Movers & Sannidhanam Traders - Construction & Drinking Water Supply, Skid Machine Available for Hire, Bulk Red Soil Supply, JCB/excavator hire, and building materials. Call +91 9496697937.',
+      about: 'Discover our 15+ years of operational excellence in earthmoving, certified equipment operators, water delivery services, and company-owned heavy machinery fleet based in Thrissur, Kerala.',
+      services: 'Specialized earthmoving, precision excavation, construction water supply, drinking water supply, skid machine hire, bulk red soil supply for construction and landscaping, and quarry materials.',
+      'water-supply': 'Dependable construction water supply and clean drinking water tanker services by Sannidhanam Traders. Bulk water delivery for building sites, homes, offices & events.',
+      machinery: 'Explore our modern fleet of JCB 3DX EcoMAX, Hitachi ZX210 heavy excavators, mini excavators, skid machines, rock breakers, and 10-wheel tipper dump trucks for hire.',
       projects: 'View our completed earthmoving, land clearing, basement excavation, and infrastructure supply projects across Thrissur and Central Kerala.',
-      contact: 'Get in touch with Sannidhanam Earth Movers at KM Complex, SM Junction, Thrissur. Call +91 9496697937 / +91 9846882822 or chat on WhatsApp.'
+      contact: 'Get in touch with Sannidhanam Earth Movers & Traders at Moorthys Complex, SM Junction, Thrissur for machinery hire, red soil supply, building materials, or water supply. Call +91 9496697937 / +91 9846882822.'
     };
 
     document.title = metaTitles[currentPage] || metaTitles.home;
@@ -121,6 +124,11 @@ export const App: React.FC = () => {
         )}
         {currentPage === 'services' && (
           <ServicesPage
+            onOpenQuoteModal={handleOpenQuoteModal}
+          />
+        )}
+        {currentPage === 'water-supply' && (
+          <WaterSupplyPage
             onOpenQuoteModal={handleOpenQuoteModal}
           />
         )}

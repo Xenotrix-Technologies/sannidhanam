@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, MapPin, Clock, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA, BUILDING_MATERIALS } from '../../data/companyData';
+import { COMPANY_INFO, SERVICES_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
 
 interface FooterProps {
@@ -102,6 +102,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                 { name: 'Home', route: 'home' as PageRoute },
                 { name: 'About Us', route: 'about' as PageRoute },
                 { name: 'Services Directory', route: 'services' as PageRoute },
+                { name: 'Water Supply', route: 'water-supply' as PageRoute },
                 { name: 'Machinery Fleet', route: 'machinery' as PageRoute },
                 { name: 'Featured Projects', route: 'projects' as PageRoute },
                 { name: 'Frequently Asked (FAQ)', route: 'home' as PageRoute, sectionId: 'faq' },
@@ -147,21 +148,48 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
               ))}
             </ul>
 
-            <div className="pt-2">
-              <span className="text-[11px] font-heading font-bold text-yellow uppercase tracking-wider block mb-1">
-                Quarry Materials:
-              </span>
-              <div className="flex flex-wrap gap-1">
-                {BUILDING_MATERIALS.map((m) => (
+            <div className="pt-2 space-y-2.5">
+              <div>
+                <span className="text-[11px] font-heading font-bold text-yellow uppercase tracking-wider block mb-1">
+                  Water Supply &amp; Equipment:
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {WATER_SUPPLY_DATA.map((w) => (
+                    <button
+                      key={w.id}
+                      onClick={() => onNavigate('water-supply', w.id)}
+                      className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
+                      title={`View ${w.title} details`}
+                    >
+                      {w.title}
+                    </button>
+                  ))}
                   <button
-                    key={m.id}
-                    onClick={() => onNavigate('services', m.id)}
+                    onClick={() => onNavigate('machinery', 'skid-machine')}
                     className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
-                    title={`View ${m.name} specifications`}
+                    title="View Skid Machine Available for Hire"
                   >
-                    {m.name.split('/')[0].trim()}
+                    Skid Machine Hire
                   </button>
-                ))}
+                </div>
+              </div>
+
+              <div>
+                <span className="text-[11px] font-heading font-bold text-yellow uppercase tracking-wider block mb-1">
+                  Building Materials &amp; Soil:
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {BUILDING_MATERIALS.map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => onNavigate('services', m.id)}
+                      className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
+                      title={`View ${m.name} specifications`}
+                    >
+                      {m.name.split('/')[0].trim()}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -216,12 +244,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
       <div className="border-t border-charcoal-800 bg-charcoal-900/90 py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-charcoal-500 gap-3">
           <p>© {new Date().getFullYear()} Sannidhanam Earth Movers. All rights reserved. Thrissur, Kerala.</p>
-          <div className="flex items-center space-x-6 text-charcoal-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-charcoal-400">
             <span>Heavy Machinery Hire</span>
             <span>•</span>
             <span>Site Excavation</span>
             <span>•</span>
             <span>Materials Supply</span>
+            <span>•</span>
+            <span>Water Supply Services</span>
           </div>
         </div>
       </div>

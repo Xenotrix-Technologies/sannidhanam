@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, MessageSquare, Phone, ArrowRight, ShieldAlert } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS } from '../../data/companyData';
+import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../../data/companyData';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
 
 interface QuoteModalProps {
@@ -14,15 +14,41 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   onClose,
   initialServiceOrMachine,
 }) => {
+  const defaultSelection = 'JCB Backhoe Loader (3DX EcoMAX Super)';
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedItem, setSelectedItem] = useState(initialServiceOrMachine || 'JCB 3DX Backhoe Loader');
+  const [selectedItem, setSelectedItem] = useState(initialServiceOrMachine || defaultSelection);
   const [location, setLocation] = useState('');
   const [duration, setDuration] = useState('Daily Shift (8 Hours)');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const presetValues = [
+    ...MACHINERY_DATA.map((m) => `${m.name} (${m.model})`),
+    ...SERVICES_DATA.map((s) => s.title),
+    ...WATER_SUPPLY_DATA.map((w) => w.title),
+    ...BUILDING_MATERIALS.map((mat) => `Materials Supply: ${mat.name}`),
+  ];
+
+  useEffect(() => {
+    if (isOpen) {
+      if (initialServiceOrMachine) {
+        setSelectedItem(initialServiceOrMachine);
+        if (initialServiceOrMachine.toLowerCase().includes('water')) {
+          setDuration('Single Tanker Load (One-Time Delivery)');
+        } else if (initialServiceOrMachine.toLowerCase().includes('red soil')) {
+          setDuration('Bulk Quantity Delivery (Per Need)');
+        }
+      } else {
+        setSelectedItem(defaultSelection);
+        setDuration('Daily Shift (8 Hours)');
+      }
+    }
+  }, [isOpen, initialServiceOrMachine]);
+
   if (!isOpen) return null;
+
+  const isCustomSelected = selectedItem && !presetValues.includes(selectedItem);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +57,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   };
 
   const handleWhatsAppDirect = () => {
-    const formatted = `*NEW PROJECT ENQUIRY (Website)*%0A%0A*Name:* ${name || 'Prospective Client'}%0A*Phone:* ${phone || 'Not provided'}%0A*Requirement:* ${selectedItem}%0A*Site Location:* ${location || 'Thrissur / Kerala'}%0A*Duration:* ${duration}%0A*Notes:* ${notes || 'Please provide rates and machine availability.'}`;
+    const formatted = `*NEW PROJECT ENQUIRY (Website)*\n\n*Name:* ${name || 'Prospective Client'}\n*Phone:* ${phone || 'Not provided'}\n*Requirement:* ${selectedItem}\n*Site Location:* ${location || 'Thrissur / Kerala'}\n*Schedule / Scope:* ${duration}\n*Notes:* ${notes || 'Please provide rates and delivery/machine availability.'}`;
     window.open(getWhatsAppUrl(formatted), '_blank');
   };
 
@@ -126,6 +152,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   onChange={(e) => setSelectedItem(e.target.value)}
                   className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
                 >
+                  {isCustomSelected && (
+                    <optgroup label="Selected Requirement">
+                      <option value={selectedItem}>{selectedItem}</option>
+                    </optgroup>
+                  )}
+                  <optgroup label="Water Supply &amp; Tanker Services">
+                    {WATER_SUPPLY_DATA.map((w) => (
+                      <option key={w.id} value={w.title}>
+                        {w.title}
+                      </option>
+                    ))}
+                  </optgroup>
                   <optgroup label="Heavy Machinery Fleet">
                     {MACHINERY_DATA.map((m) => (
                       <option key={m.id} value={`${m.name} (${m.model})`}>
@@ -140,7 +178,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="Quarry Materials Supply">
+                  <optgroup label="Building Materials, Aggregates &amp; Soil">
                     {BUILDING_MATERIALS.map((mat) => (
                       <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
                         {mat.name}
@@ -210,6 +248,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     <option value="Weekly Hire (7 Days)">Weekly Hire (7 Days)</option>
                     <option value="Monthly Project Contract">Monthly Project Contract</option>
                     <option value="Turnkey Lump Sum Contract">Turnkey Lump Sum Work</option>
+                    <option value="Single Tanker Load (One-Time Delivery)">Single Tanker Load (One-Time Delivery)</option>
+                    <option value="Scheduled Daily / Bulk Tanker Supply">Scheduled Daily / Bulk Tanker Supply</option>
+                    <option value="Bulk Quantity Delivery (Per Need)">Bulk Quantity Delivery (Per Need)</option>
                   </select>
                 </div>
               </div>

@@ -30,6 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
     { name: 'Home', route: 'home' },
     { name: 'About', route: 'about' },
     { name: 'Services', route: 'services' },
+    { name: 'Water Supply', route: 'water-supply' },
     { name: 'Machinery Fleet', route: 'machinery' },
     { name: 'Projects', route: 'projects' },
     { name: 'Contact', route: 'contact' },
@@ -45,11 +46,10 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       {/* Main Navbar */}
       <div
-        className={`transition-all duration-300 ${
-          isScrolled
-            ? 'bg-charcoal-900/98 backdrop-blur-md shadow-2xl py-3 border-b border-charcoal-700'
-            : 'bg-charcoal-900/90 backdrop-blur-sm py-4 border-b border-charcoal-800'
-        }`}
+        className={`transition-all duration-300 ${isScrolled
+          ? 'bg-charcoal-900/98 backdrop-blur-md shadow-2xl py-3 border-b border-charcoal-700'
+          : 'bg-charcoal-900/90 backdrop-blur-sm py-4 border-b border-charcoal-800'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Company Brand & Logo */}
@@ -92,22 +92,21 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5">
             {navLinks.map((link) => {
               const isActive = currentPage === link.route;
               return (
                 <button
                   key={link.route}
                   onClick={() => handleNavClick(link.route)}
-                  className={`px-3.5 py-2 text-sm font-semibold tracking-wide uppercase font-heading transition-all rounded-md relative ${
-                    isActive
-                      ? 'text-yellow bg-charcoal-700/60'
-                      : 'text-charcoal-200 hover:text-white hover:bg-charcoal-700/30'
-                  }`}
+                  className={`px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-semibold tracking-wide uppercase font-heading transition-all rounded-md relative whitespace-nowrap shrink-0 ${isActive
+                    ? 'text-yellow bg-charcoal-700/60'
+                    : 'text-charcoal-200 hover:text-white hover:bg-charcoal-700/30'
+                    }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-yellow rounded-full shadow-yellow-sm"></span>
+                    <span className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-yellow rounded-full shadow-yellow-sm"></span>
                   )}
                 </button>
               );
@@ -126,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => onOpenQuoteModal()}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded font-heading font-bold text-sm tracking-wider uppercase bg-yellow hover:bg-yellow-400 text-charcoal-900 transition-all duration-200 shadow-yellow-sm hover:shadow-yellow-glow transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded font-heading font-bold text-sm tracking-wider uppercase bg-yellow hover:bg-yellow-400 text-charcoal-900 transition-all duration-200 shadow-yellow-sm hover:shadow-yellow-glow transform hover:-translate-y-0.5 whitespace-nowrap"
             >
               <span>Get Free Quote</span>
               <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
@@ -159,23 +158,26 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="p-3 bg-charcoal-800 rounded-lg border border-charcoal-700 text-xs text-charcoal-300 space-y-1.5">
               <div className="flex items-center gap-1.5 text-yellow font-medium">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Heavy Machinery Hire & Site Materials</span>
+                <span>Heavy Machinery Hire, Water Supply &amp; Site Materials</span>
               </div>
-              <p className="text-charcoal-300">Ground Floor, KM Complex, SM Junction, Thrissur</p>
+              <p className="text-charcoal-300">
+                {COMPANY_INFO.address.room}, {COMPANY_INFO.address.building}, {COMPANY_INFO.address.city}
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-2">
-              {navLinks.map((link) => {
+              {navLinks.map((link, idx) => {
                 const isActive = currentPage === link.route;
+                const isLastOdd = idx === navLinks.length - 1 && navLinks.length % 2 !== 0;
                 return (
                   <button
                     key={link.route}
                     onClick={() => handleNavClick(link.route)}
-                    className={`px-4 py-3 rounded-lg text-left font-heading uppercase text-sm font-bold tracking-wider transition-all ${
-                      isActive
+                    className={`px-4 py-3 rounded-lg text-left font-heading uppercase text-sm font-bold tracking-wider transition-all ${isLastOdd ? 'col-span-2' : ''
+                      } ${isActive
                         ? 'bg-yellow text-charcoal-900 shadow-yellow-sm'
                         : 'bg-charcoal-800 text-charcoal-200 hover:bg-charcoal-700 hover:text-white'
-                    }`}
+                      }`}
                   >
                     {link.name}
                   </button>
@@ -201,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="py-2.5 px-3 rounded-lg bg-charcoal-800 border border-charcoal-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5 text-yellow" />
-                  <span>Call 9496697937</span>
+                  <span>Call {COMPANY_INFO.primaryPhoneRaw}</span>
                 </a>
                 <a
                   href={getWhatsAppUrl()}
@@ -220,4 +222,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-

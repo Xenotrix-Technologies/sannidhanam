@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Check, ArrowRight, MessageSquare, Phone, Truck, Sparkles } from 'lucide-react';
 import { SERVICES_DATA, BUILDING_MATERIALS, COMPANY_INFO } from '../data/companyData';
-import { getServiceWhatsAppUrl, getMaterialWhatsAppUrl } from '../utils/whatsapp';
+import { getServiceWhatsAppUrl, getMaterialWhatsAppUrl, getWhatsAppUrl } from '../utils/whatsapp';
+import { WaterSupplySection } from '../components/home/WaterSupplySection';
 
 interface ServicesPageProps {
   onOpenQuoteModal: (initialService?: string) => void;
@@ -63,7 +64,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              From heavy cut-and-fill grading to delicate urban trenching, building demolition, and quarry-fresh building materials, we supply everything your site needs under one trusted roof.
+              From heavy cut-and-fill grading to delicate urban trenching, building demolition, quarry-fresh building materials, and reliable water tanker delivery, we supply everything your site needs under one trusted roof.
             </p>
           </div>
         </div>
@@ -90,7 +91,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-transparent to-transparent"></div>
-                      
+
                       {service.badge && (
                         <div className="absolute top-4 left-4">
                           <span className="px-3 py-1 rounded bg-yellow text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider shadow-sm">
@@ -208,7 +209,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
               </h2>
               <div className="w-16 h-1 bg-yellow rounded-full"></div>
               <p className="text-sm sm:text-base text-charcoal-300 mt-2">
-                Delivering high-grade, double-washed M-Sand, structural granite aggregates, and foundation rocks directly to your site with our dedicated multi-axle tippers.
+                Delivering high-grade, double-washed M-Sand, structural granite aggregates, foundation rocks, and bulk natural red soil directly to your site.
               </p>
             </div>
 
@@ -217,44 +218,63 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                 <Truck className="w-4 h-4" />
                 <span>Flexible Transport Load Units</span>
               </div>
-              <p>Choose 1, 2, 3, or 5-unit deliveries based on your project storage capacity.</p>
+              <p>Choose 1, 2, 3, 5, or 9-unit deliveries, or request custom bulk red soil quantities.</p>
             </div>
           </div>
 
           {/* Materials Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {BUILDING_MATERIALS.map((mat) => {
-              const currentUnit = selectedMaterialUnit[mat.id] || mat.deliveryUnits[0];
+              const units = mat.deliveryUnits ?? [];
+              const currentUnit = units.length > 0 ? (selectedMaterialUnit[mat.id] || units[0]) : undefined;
+              const isFullSpan = mat.id === 'red-soil';
+              const whatsappHref = mat.customWhatsAppMessage
+                ? getWhatsAppUrl(mat.customWhatsAppMessage)
+                : getMaterialWhatsAppUrl(mat.name, currentUnit);
+
               return (
                 <div
                   key={mat.id}
                   id={mat.id}
-                  className="scroll-mt-28 group bg-charcoal-800 rounded-2xl overflow-hidden border border-charcoal-700 hover:border-yellow transition-all duration-300 flex flex-col justify-between hover:shadow-2xl target:ring-4 target:ring-yellow/80 target:border-yellow"
+                  className={`scroll-mt-28 group bg-charcoal-800 rounded-2xl overflow-hidden border border-charcoal-700 hover:border-yellow transition-all duration-300 flex ${
+                    isFullSpan
+                      ? 'md:col-span-2 lg:col-span-3 flex-col lg:flex-row'
+                      : 'flex-col justify-between'
+                  } hover:shadow-2xl target:ring-4 target:ring-yellow/80 target:border-yellow`}
                 >
-                  <div>
-                    {/* Real Material Photographic Preview */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-charcoal-900 border-b border-charcoal-700/80">
-                      <img
-                        src={mat.image}
-                        alt={mat.name}
-                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent"></div>
-                      <div className="absolute top-3 right-3">
-                        <span className="text-[11px] font-heading font-black uppercase tracking-wider px-2.5 py-1 rounded bg-charcoal-950/90 backdrop-blur-md text-yellow border border-yellow/30 shadow-md">
-                          {mat.category}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-3 left-4">
-                        <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-charcoal-300 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-yellow"></span>
-                          <span>Certified Quarry Stock</span>
-                        </span>
-                      </div>
+                  {/* Real Material Photographic Preview */}
+                  <div
+                    className={`relative overflow-hidden bg-charcoal-900 ${
+                      isFullSpan
+                        ? 'aspect-[16/10] lg:aspect-auto lg:w-5/12 border-b lg:border-b-0 lg:border-r border-charcoal-700/80'
+                        : 'aspect-[16/10] border-b border-charcoal-700/80'
+                    }`}
+                  >
+                    <img
+                      src={mat.image}
+                      alt={mat.imageAlt || mat.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent"></div>
+                    <div className="absolute top-3 right-3">
+                      <span className="text-[11px] font-heading font-black uppercase tracking-wider px-2.5 py-1 rounded bg-charcoal-950/90 backdrop-blur-md text-yellow border border-yellow/30 shadow-md">
+                        {mat.category}
+                      </span>
                     </div>
+                    <div className="absolute bottom-3 left-4">
+                      <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-charcoal-300 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-yellow"></span>
+                        <span>{mat.stockLabel || 'Certified Quarry Stock'}</span>
+                      </span>
+                    </div>
+                  </div>
 
+                  {/* Content & Actions Wrapper */}
+                  <div className={`flex flex-col justify-between flex-1 ${isFullSpan ? 'lg:w-7/12' : ''}`}>
                     <div className="p-6 sm:p-7 space-y-3">
-                      <h3 className="font-heading font-black uppercase text-xl text-white tracking-wide">
+                      <h3 className="font-heading font-black uppercase text-xl sm:text-2xl text-white tracking-wide">
                         {mat.name}
                       </h3>
 
@@ -266,42 +286,64 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                         <strong className="text-charcoal-200">Ideal For:</strong> {mat.applications}
                       </div>
 
-                      {/* Unit Selector Chips */}
-                      <div className="pt-3 border-t border-charcoal-700/80">
-                        <label className="block text-[11px] font-heading font-bold uppercase text-charcoal-400 mb-2">
-                          Select Delivery Size:
-                        </label>
-                        <div className="grid grid-cols-4 gap-1.5">
-                          {mat.deliveryUnits.map((u) => (
-                            <button
-                              key={u}
-                              type="button"
-                              onClick={() => handleUnitSelect(mat.id, u)}
-                              className={`py-1.5 px-1 rounded text-center text-xs font-heading font-bold uppercase transition-all ${
-                                currentUnit === u
-                                  ? 'bg-yellow text-charcoal-900 shadow-yellow-sm font-black'
-                                  : 'bg-charcoal-700/80 text-charcoal-300 hover:bg-charcoal-700'
-                              }`}
-                            >
-                              {u}
-                            </button>
-                          ))}
+                      {units.length > 0 && currentUnit ? (
+                        <div className="pt-3 border-t border-charcoal-700/80">
+                          <label className="block text-[11px] font-heading font-bold uppercase text-charcoal-400 mb-2">
+                            Select Delivery Size:
+                          </label>
+                          <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+                            {units.map((u) => (
+                              <button
+                                key={u}
+                                type="button"
+                                onClick={() => handleUnitSelect(mat.id, u)}
+                                className={`py-1.5 px-1 rounded text-center text-xs font-heading font-bold uppercase transition-all ${
+                                  currentUnit === u
+                                    ? 'bg-yellow text-charcoal-900 shadow-yellow-sm font-black'
+                                    : 'bg-charcoal-700/80 text-charcoal-300 hover:bg-charcoal-700'
+                                }`}
+                              >
+                                {u}
+                              </button>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      ) : mat.bulkSupplyNote ? (
+                        <div className="pt-3 border-t border-charcoal-700/80 text-xs text-charcoal-300">
+                          {mat.bulkSupplyNote}
+                        </div>
+                      ) : null}
                     </div>
-                  </div>
 
-                  {/* WhatsApp Direct Order Button */}
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0">
-                    <a
-                      href={getMaterialWhatsAppUrl(mat.name, currentUnit)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 px-3 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-yellow-sm"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>Order {currentUnit} on WhatsApp</span>
-                    </a>
+                    {/* Card CTA Buttons */}
+                    <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0 flex flex-col sm:flex-row gap-2.5">
+                      {mat.showQuoteButton && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenQuoteModal(`Materials Supply: ${mat.name}`)}
+                          className="flex-1 py-2.5 px-4 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-yellow-sm cursor-pointer"
+                        >
+                          <span>Enquire Now</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${
+                          mat.showQuoteButton
+                            ? 'flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold'
+                            : 'w-full bg-yellow hover:bg-yellow-400 text-charcoal-900 font-black shadow-yellow-sm'
+                        } py-2.5 px-4 rounded-lg font-heading text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>
+                          {currentUnit ? `Order ${currentUnit} on WhatsApp` : 'WhatsApp Enquiry'}
+                        </span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               );
@@ -310,12 +352,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
         </div>
       </section>
 
+      {/* Water Supply Services Section (Construction & Drinking Water) */}
+      <WaterSupplySection
+        mode="services"
+        onOpenQuoteModal={onOpenQuoteModal}
+      />
+
       {/* Booking Help Strip */}
       <section className="py-14 bg-charcoal-100 text-charcoal-700 border-t border-charcoal-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1">
             <h3 className="font-heading font-black text-2xl uppercase tracking-wide text-charcoal-900">
-              Need assistance selecting the right machine or material volume?
+              Need assistance selecting the right machine, material volume, or water tanker?
             </h3>
             <p className="text-xs sm:text-sm text-charcoal-500">
               Speak directly with our operations dispatch engineer. We provide site-specific estimates free of charge.
