@@ -24,10 +24,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
               </div>
               <div>
                 <h4 className="font-heading uppercase font-bold text-white tracking-wider text-base">
-                  Available 7 Days a Week for Urgent Deployment
+                  Available 7 Days a Week for Rapid Dispatch
                 </h4>
                 <p className="text-xs text-charcoal-400">
-                  Reliable operators, certified machinery, and prompt material haulage across Thrissur & Central Kerala.
+                  Reliable machinery &amp; skid hire, water tankers, bulk red soil, and material haulage across Thrissur &amp; Central Kerala.
                 </p>
               </div>
             </div>
@@ -71,13 +71,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                   Sannidhanam
                 </span>
                 <span className="text-xs font-bold tracking-widest uppercase text-yellow font-heading">
-                  Earth Movers
+                  Earth Movers &amp; Traders
                 </span>
               </div>
             </div>
 
             <p className="text-sm text-charcoal-400 leading-relaxed">
-              Delivering heavy machinery strength and operational reliability to construction sites throughout Kerala. Specialized in JCB and excavator rental, site leveling, precision trenching, and certified building materials supply.
+              Delivering heavy machinery &amp; skid loader strength, construction &amp; drinking water tankers, bulk natural red soil, and quarry building materials (1–9 units) throughout Thrissur and Kerala.
             </p>
 
             <div className="pt-2 space-y-2 text-xs">
@@ -243,13 +243,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
       {/* Bottom Legal & Copyright Bar */}
       <div className="border-t border-charcoal-800 bg-charcoal-900/90 py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-charcoal-500 gap-3">
-          <p>© {new Date().getFullYear()} Sannidhanam Earth Movers. All rights reserved. Thrissur, Kerala.</p>
+          <p>© {new Date().getFullYear()} Sannidhanam Earth Movers &amp; Traders. All rights reserved. Thrissur, Kerala.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-charcoal-400">
-            <span>Heavy Machinery Hire</span>
+            <span>Heavy &amp; Skid Machinery</span>
             <span>•</span>
-            <span>Site Excavation</span>
-            <span>•</span>
-            <span>Materials Supply</span>
+            <span>Red Soil &amp; Materials</span>
             <span>•</span>
             <span>Water Supply Services</span>
           </div>

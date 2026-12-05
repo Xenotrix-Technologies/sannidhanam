@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Droplets, Check, ArrowRight, MessageSquare, Phone, Truck, ShieldCheck, Clock } from 'lucide-react';
 import { WATER_SUPPLY_DATA, COMPANY_INFO } from '../data/companyData';
 import { getWaterSupplyWhatsAppUrl } from '../utils/whatsapp';
@@ -12,6 +12,23 @@ export const WaterSupplyPage: React.FC<WaterSupplyPageProps> = ({ onOpenQuoteMod
     'construction-water': '12,000 L Tanker',
     'drinking-water': '6,000 L Tanker',
   });
+
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (rawHash) {
+      const match = rawHash.match(/#([a-zA-Z0-9-]+)$/);
+      if (match && match[1] && match[1] !== 'water-supply') {
+        const targetId = match[1];
+        const timer = setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, []);
 
   const handleCapacitySelect = (id: string, capacity: string) => {
     setSelectedCapacity((prev) => ({ ...prev, [id]: capacity }));

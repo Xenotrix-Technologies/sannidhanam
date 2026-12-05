@@ -74,10 +74,10 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenQuoteModal }) =>
         <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-charcoal-900 via-charcoal-800 to-charcoal-900 border-2 border-yellow/40 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="font-heading font-black text-xl sm:text-2xl uppercase tracking-wide">
-              Have an urgent requirement on your construction site?
+              Need Urgent Equipment, Water Tankers, Red Soil, or Aggregates?
             </h4>
             <p className="text-xs sm:text-sm text-charcoal-300">
-              Direct hotline connection with our operations desk. Mobilizing machinery in hours.
+              Direct hotline connection with our operations desk for rapid dispatch across Thrissur &amp; Central Kerala.
             </p>
           </div>
 

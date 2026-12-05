@@ -17,7 +17,7 @@ export const TestimonialsSection: React.FC = () => {
           </h2>
           <div className="w-16 h-1.5 bg-yellow rounded-full mx-auto"></div>
           <p className="text-sm sm:text-base text-charcoal-400">
-            Read what civil contractors, project engineers, and private builders say about our machine reliability, operator discipline, and materials supply.
+            Read what civil contractors, project engineers, and private builders say about our machine reliability, water &amp; red soil deliveries, and materials supply.
           </p>
         </div>
 

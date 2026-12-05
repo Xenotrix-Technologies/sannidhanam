@@ -30,11 +30,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
             </div>
             <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-[1.02]">
               About Sannidhanam <br />
-              <span className="text-yellow">Earth Movers</span>
+              <span className="text-yellow">Earth Movers &amp; Traders</span>
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              For over 15 years, Sannidhanam Earth Movers has been the backbone of civil construction, commercial developments, and private residential groundworks across Thrissur and Central Kerala.
+              For over 15 years, Sannidhanam Earth Movers &amp; Sannidhanam Traders have supported civil construction, commercial developments, homes, and residential groundworks with heavy equipment, water tankers, red soil, and building materials across Thrissur and Central Kerala.
             </p>
           </div>
         </div>
@@ -56,11 +56,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
               </div>
 
               <p className="text-sm sm:text-base text-charcoal-500 leading-relaxed">
-                Founded with a straightforward philosophy—delivering raw mechanical power paired with genuine reliability—<strong>Sannidhanam Earth Movers</strong> has steadily expanded from an initial backhoe loader service into a comprehensive earthmoving contractor and quarry materials supplier.
+                Founded with a straightforward philosophy—delivering raw mechanical power paired with genuine reliability—<strong>Sannidhanam Earth Movers &amp; Sannidhanam Traders</strong> have steadily expanded from an initial backhoe loader service into a multi-service earthmoving, building materials, bulk red soil, and water supply partner.
               </p>
 
               <p className="text-sm sm:text-base text-charcoal-500 leading-relaxed">
-                Headquartered at KM Complex, SM Junction, Thrissur, our depot houses a modern fleet of JCB backhoe loaders, mini and heavy tracked Hitachi excavators, high-horsepower bulldozers, and multi-axle tipper trucks. By operating <strong>7 days a week, 365 days a year</strong>, we eliminate the weekend dead-time that plagues civil contracting schedules.
+                Headquartered at {COMPANY_INFO.address.building}, Thrissur, our depot houses a modern fleet of JCB backhoe loaders, mini and heavy tracked Hitachi excavators, skid machines, high-horsepower bulldozers, multi-axle tippers (1 to 9 units), and dedicated water tankers for construction and drinking water supply—operating <strong>7 days a week, 365 days a year</strong>.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
@@ -135,7 +135,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
                 Our Mission
               </h3>
               <p className="text-sm text-charcoal-400 leading-relaxed">
-                To empower construction and infrastructure projects with dependable, fuel-efficient heavy machinery and high-grade quarry materials delivered on time, with safety, precision, and honest direct pricing.
+                To empower construction, landscaping, and residential clients with dependable heavy &amp; skid machinery, clean construction &amp; drinking water supply, bulk red soil, and high-grade quarry materials delivered on schedule.
               </p>
             </div>
 
@@ -264,10 +264,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="font-heading font-black text-2xl sm:text-3xl uppercase tracking-tight">
-              Ready to Work With Kerala's Earthmoving Specialists?
+              Ready to Work With Central Kerala's Site Support Specialists?
             </h3>
             <p className="text-sm font-medium text-charcoal-800 mt-1">
-              Contact our depot at KM Complex, SM Junction, Thrissur for immediate equipment scheduling.
+              Contact our depot at {COMPANY_INFO.address.building}, {COMPANY_INFO.address.city} for equipment, water tankers, red soil, or building materials scheduling.
             </p>
           </div>
 

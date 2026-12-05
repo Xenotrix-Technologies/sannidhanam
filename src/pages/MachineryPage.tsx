@@ -56,7 +56,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              Explore our modern, well-maintained earthmoving equipment. Every rental includes licensed, certified operators and rapid on-site mobilization across Thrissur.
+              Explore our modern, well-maintained fleet—including JCB 3DX loaders, Hitachi mini and heavy excavators, Komatsu dozers, compact Skid Machines, rock breakers, and tippers available across Thrissur.
             </p>
           </div>
         </div>

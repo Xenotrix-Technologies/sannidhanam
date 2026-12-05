@@ -17,17 +17,19 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-charcoal-800 aspect-[4/5] sm:aspect-[3/4]">
               <img
                 src="/services/earthmoving-works.jpg"
-                alt="Sannidhanam Earth Movers on construction site"
+                alt="Sannidhanam Earth Movers & Traders machinery and site operations in Thrissur"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/80 via-transparent to-transparent"></div>
-              
+
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="font-heading uppercase tracking-widest text-xs font-bold text-yellow block">
-                  Groundworks & Heavy Earthmoving
+                  Groundworks, Water &amp; Materials
                 </span>
                 <p className="font-heading font-black text-xl sm:text-2xl uppercase mt-1">
-                  Engineered For Demanding Terrain
+                  Engineered For Every Site Need
                 </p>
               </div>
             </div>
@@ -39,7 +41,7 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                 Years of Site Leadership
               </div>
               <p className="text-[11px] text-charcoal-300 mt-1 leading-snug">
-                Trusted by leading civil contractors across Thrissur & Kerala.
+                Trusted across Thrissur &amp; Central Kerala 7 days a week.
               </p>
             </div>
 
@@ -50,22 +52,22 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
           {/* Right: Copy & Company Value Pillars (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-water-700 font-heading font-black uppercase tracking-widest text-xs">
-                <span className="w-2.5 h-2.5 rounded bg-water-500"></span>
-                <span>About Sannidhanam Traders</span>
+              <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
+                <span className="w-2.5 h-2.5 rounded bg-yellow-500"></span>
+                <span>About Sannidhanam Earth Movers &amp; Traders</span>
               </div>
               <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase text-charcoal-800 tracking-tight leading-[1.05]">
-                Dependable Water Supply, Machinery &amp; Site Solutions
+                Complete Water Supply, Machinery &amp; Site Solutions
               </h2>
-              <div className="w-16 h-1.5 bg-water-500 rounded-full"></div>
+              <div className="w-16 h-1.5 bg-yellow rounded-full"></div>
             </div>
 
             <p className="text-base sm:text-lg text-charcoal-500 leading-relaxed">
-              Based at Moorthys complex, SM Junction in Thrissur, <strong>Sannidhanam Traders</strong> supports builders, homes, and businesses with reliable <strong>Construction Water Supply</strong>, <strong>Drinking Water Supply</strong>, heavy earthmoving equipment hire, and direct building material deliveries.
+              Based at Moorthys complex, SM Junction in Thrissur, <strong>Sannidhanam Earth Movers &amp; Sannidhanam Traders</strong> empower contractors, residential homeowners, and commercial sites with <strong>Construction &amp; Drinking Water Supply</strong>, heavy equipment &amp; skid machine rental, bulk red soil, and building materials.
             </p>
 
             <p className="text-sm sm:text-base text-charcoal-400 leading-relaxed">
-              Whether you need an agile JCB for a residential foundation trench, a heavy 20-ton tracked excavator for extensive commercial cut-and-fill, or bulk M-Sand and boulder delivery directly from certified quarries, our fleet operates 7 days a week to ensure your job proceeds without interruption.
+              Whether your site requires JCBs, tracked excavators, or a compact skid machine for tight-space grading, bulk red soil for land filling and landscaping, M-Sand and granite aggregates (1 to 9 units), or punctual water tanker deliveries, our fleet operates 7 days a week.
             </p>
 
             {/* 4 Core Pillars */}
@@ -79,7 +81,7 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                     7 Days Operational
                   </h4>
                   <p className="text-xs text-charcoal-400 mt-1">
-                    Work never stops on weekends. Machines and operators ready 365 days.
+                    Timely water tanker delivery, soil supply, and machinery dispatch all 7 days a week.
                   </p>
                 </div>
               </div>
@@ -90,10 +92,10 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                 </div>
                 <div>
                   <h4 className="font-heading font-bold uppercase text-sm text-charcoal-800 tracking-wider">
-                    Certified Operators
+                    Dedicated Water Divisions
                   </h4>
                   <p className="text-xs text-charcoal-400 mt-1">
-                    Licensed veterans skilled in precision slope digging and tight urban sites.
+                    Separate tanker fleets maintained for Construction sites and Drinking Water requirements.
                   </p>
                 </div>
               </div>
@@ -104,10 +106,10 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                 </div>
                 <div>
                   <h4 className="font-heading font-bold uppercase text-sm text-charcoal-800 tracking-wider">
-                    Peak Fleet Health
+                    Skid Machine &amp; Heavy Fleet
                   </h4>
                   <p className="text-xs text-charcoal-400 mt-1">
-                    Daily preventive maintenance checks prevent costly site breakdowns.
+                    JCBs, Hitachi excavators, dozers, rock breakers &amp; skid loaders kept in peak condition.
                   </p>
                 </div>
               </div>
@@ -118,10 +120,10 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                 </div>
                 <div>
                   <h4 className="font-heading font-bold uppercase text-sm text-charcoal-800 tracking-wider">
-                    Machines &amp; Materials
+                    Red Soil &amp; Quarry Materials
                   </h4>
                   <p className="text-xs text-charcoal-400 mt-1">
-                    Complete package with direct supply of M-Sand, Aggregates &amp; Boulders.
+                    Bulk red soil supply alongside M-Sand, P-Sand, Aggregates &amp; Boulders (1–9 units).
                   </p>
                 </div>
               </div>
@@ -141,7 +143,7 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
                 onClick={onOpenQuoteModal}
                 className="px-6 py-3 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-sm uppercase tracking-wider transition-all shadow-yellow-sm"
               >
-                <span>Request Equipment Call</span>
+                <span>Request Water or Quote</span>
               </button>
             </div>
           </div>

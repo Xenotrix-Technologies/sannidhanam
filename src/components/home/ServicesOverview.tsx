@@ -60,7 +60,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/80 via-transparent to-transparent"></div>
-                  
+
                   {service.badge && (
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 rounded bg-yellow text-charcoal-900 font-heading font-black text-[11px] uppercase tracking-wider shadow-sm">
@@ -84,7 +84,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                   >
                     {service.title}
                   </h3>
-                  
+
                   <p className="text-xs sm:text-sm text-charcoal-400 line-clamp-3 leading-relaxed">
                     {service.shortDesc}
                   </p>
@@ -133,18 +133,18 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               <span>Direct Quarry-To-Site Deliveries</span>
             </div>
             <h3 className="font-heading font-black text-2xl uppercase tracking-wide">
-              Need M-Sand, Aggregates, or Boulder Stones Delivered?
+              Need M-Sand, Aggregates, Red Soil, or Boulder Stones Delivered?
             </h3>
             <p className="text-xs sm:text-sm text-charcoal-300 max-w-2xl">
-              We operate our own tipper fleet supplying washed M-Sand, P-Sand, 20mm/40mm coarse aggregates, and foundation rocks in flexible 1, 2, 3, or 5-unit batches across Thrissur.
+              We operate our own tipper fleet supplying washed M-Sand, P-Sand, 20mm/40mm coarse aggregates, and foundation rocks in 1, 2, 3, 5, or 9-unit batches alongside bulk natural red soil.
             </p>
           </div>
 
           <button
-            onClick={() => onOpenQuoteModal('Materials Supply: M-Sand & Aggregates')}
+            onClick={() => onNavigate('services', 'building-materials')}
             className="shrink-0 px-6 py-3.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-sm uppercase tracking-wider transition-all shadow-yellow-sm"
           >
-            Order Materials Now
+            View Materials &amp; Red Soil
           </button>
         </div>
       </div>

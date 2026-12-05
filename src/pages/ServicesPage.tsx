@@ -64,7 +64,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              From heavy cut-and-fill grading to delicate urban trenching, building demolition, quarry-fresh building materials, and reliable water tanker delivery, we supply everything your site needs under one trusted roof.
+              From heavy cut-and-fill grading and delicate trenching to quarry building materials, bulk natural red soil, and construction &amp; drinking water tanker supply, we deliver everything your site needs.
             </p>
           </div>
         </div>

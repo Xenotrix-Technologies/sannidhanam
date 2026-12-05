@@ -52,7 +52,7 @@ export const ContactPage: React.FC = () => {
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              Need a quote, want to book an excavator, or order building materials? We're just a phone call or WhatsApp message away — operational every day of the week.
+              Need heavy equipment or a skid machine, want to schedule construction or drinking water tankers, order bulk red soil, or request quarry building materials? Reach us directly 7 days a week.
             </p>
           </div>
         </div>
@@ -216,10 +216,10 @@ export const ContactPage: React.FC = () => {
                         Online Booking Form
                       </span>
                       <h3 className="font-heading font-black text-2xl sm:text-3xl uppercase text-charcoal-800 tracking-tight mt-1">
-                        Request Equipment Or Material Quote
+                        Request Machinery, Water, Soil Or Material Quote
                       </h3>
                       <p className="text-xs sm:text-sm text-charcoal-400 mt-1">
-                        Fill in your project details. We verify equipment availability and provide all-inclusive pricing.
+                        Fill in your site or delivery details. We verify fleet availability and respond promptly.
                       </p>
                     </div>
 
@@ -277,7 +277,7 @@ export const ContactPage: React.FC = () => {
                           <input
                             type="text"
                             required
-                            placeholder="e.g. KM Complex / Thrissur"
+                            placeholder="e.g. Moorthys Complex / Thrissur"
                             value={formData.location}
                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -403,7 +403,7 @@ export const ContactPage: React.FC = () => {
                 Our Fleet Depot Location
               </span>
               <h3 className="font-heading font-black text-2xl uppercase tracking-wide">
-                Ground Floor, KM Complex, SM Junction, Thrissur
+                {COMPANY_INFO.address.full}
               </h3>
             </div>
             <a

@@ -99,7 +99,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 Enquiry Received!
               </h3>
               <p className="text-sm text-charcoal-300 mt-2">
-                Thank you, <strong className="text-white">{name}</strong>. Our operations team at Sannidhanam Earth Movers will call you at <strong className="text-yellow">{phone}</strong> shortly with equipment availability and pricing.
+                Thank you, <strong className="text-white">{name}</strong>. Our operations team at Sannidhanam Earth Movers &amp; Traders will call you at <strong className="text-yellow">{phone}</strong> shortly to confirm availability and scheduling.
               </p>
             </div>
 
@@ -131,13 +131,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             <div className="mb-6">
               <div className="flex items-center gap-2 text-yellow font-heading font-bold uppercase tracking-widest text-xs mb-1">
                 <span className="w-2 h-2 rounded-full bg-yellow"></span>
-                <span>Direct Site Enquiries &amp; Booking</span>
+                <span>Direct Enquiries &amp; Dispatch</span>
               </div>
               <h3 className="font-heading uppercase font-black text-2xl sm:text-3xl text-white tracking-wide">
-                Get a Free Machine Quote
+                Get a Free Service Quote
               </h3>
               <p className="text-xs sm:text-sm text-charcoal-300 mt-1">
-                Tell us your site requirements. We provide upfront pricing, certified operators, and on-time mobilization.
+                Enquire for heavy machinery &amp; skid loaders, construction or drinking water supply, bulk red soil, or building materials.
               </p>
             </div>
 

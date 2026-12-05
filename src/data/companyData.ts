@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   tradingDivision: 'Sannidhanam Traders',
   tradingWebsite: 'https://sannidhanamtraders.in',
   tagline: 'POWERING PROJECTS. MOVING THE EARTH.',
-  subTagline: 'Trusted Heavy Machinery Hire, Excavation & Building Materials Supply across Thrissur and Central Kerala.',
+  subTagline: 'Trusted Heavy Machinery Hire, Skid Machine Rental, Excavation, Red Soil, Water Tanker Supply & Building Materials across Thrissur and Central Kerala.',
   primaryPhone: '+91 9496697937',
   primaryPhoneRaw: '9496697937',
   secondaryPhone: '+91 9846882822',
@@ -190,16 +190,16 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'equipment-rental',
     title: 'Heavy Equipment Rental',
-    shortDesc: 'Flexible dry and wet hire of well-maintained earthmovers, excavators, and JCBs with certified operators.',
-    fullDesc: 'Rent the right machine for your job by the hour, day, week, or project contract. Every machine in our fleet undergoes rigorous maintenance checks before mobilization. Our experienced operators hold heavy machinery licenses and proven track records on challenging terrains.',
+    shortDesc: 'Flexible dry and wet hire of well-maintained earthmovers, excavators, JCBs, and skid machines with certified operators.',
+    fullDesc: 'Rent the right machine for your job by the hour, day, week, or project contract. From heavy 20-ton tracked excavators and JCB backhoe loaders to compact skid-steer machines, every unit undergoes rigorous maintenance checks before mobilization.',
     iconName: 'Truck',
     image: '/vehicles/jcb-3dx.jpg',
     badge: 'Rental Fleet',
     applications: [
       'Hourly & daily hire for quick residential digging',
+      'Compact skid machine shifting & confined-space site grading',
       'Long-term commercial project machinery leasing',
-      'Backup machinery support for contractor peak loads',
-      'Emergency mobilization for landslip or drainage clearance'
+      'Backup machinery support & emergency drainage clearance'
     ],
     keyBenefits: [
       'Transparent hourly and shift-based pricing',
@@ -207,13 +207,13 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Zero downtime policy with rapid on-site field mechanics',
       'Available 7 days a week, 365 days a year'
     ],
-    recommendedMachinery: ['Entire Fleet (JCB, Hitachi Excavators, Bulldozers, Tippers)']
+    recommendedMachinery: ['Entire Fleet (JCB, Hitachi Excavators, Bulldozers, Skid Machine, Tippers)']
   },
   {
     id: 'building-materials',
     title: 'Building Materials Supply',
-    shortDesc: 'Direct site delivery of premium M-Sand, P-Sand, Crushed Metals, Boulder Stones, and Aggregate Mixes.',
-    fullDesc: 'We supply high-grade, certified construction raw materials straight from approved quarries to your site. With our dedicated tipper fleet, we offer flexible delivery volumes (1, 2, 3, or 5 units) with guaranteed quality, clean grading, and prompt arrival.',
+    shortDesc: 'Direct site delivery of premium M-Sand, P-Sand, Crushed Metals, Boulder Stones, Aggregate Mixes, and Natural Red Soil.',
+    fullDesc: 'We supply high-grade construction raw materials straight from approved quarries and stockyards to your site. With our dedicated tipper fleet, we offer flexible aggregate delivery volumes (1, 2, 3, 5, or 9 units) alongside bulk natural red soil supply.',
     iconName: 'Boxes',
     image: '/vehicles/tipper-truck.jpg',
     badge: 'Direct Supply',
@@ -221,12 +221,12 @@ export const SERVICES_DATA: ServiceItem[] = [
       'R.C.C. concrete mixing & structural casting',
       'Stone masonry foundation and retaining wall construction',
       'Interior and exterior wall plastering',
-      'Flooring subgrade bedding and paver installation'
+      'Land filling, landscaping & gardening with natural red soil'
     ],
     keyBenefits: [
       'Strict quality grading free of silt and organic impurities',
-      'Flexible unit delivery options (1 to 5 units per load)',
-      'Direct quarry-to-site pricing without middlemen markups',
+      'Flexible unit delivery options (1 to 9 units per load) plus bulk red soil',
+      'Direct pricing without middlemen markups',
       'Same-day and scheduled delivery slots across Thrissur'
     ],
     recommendedMachinery: ['16-Ton Multi-Axle Tippers', 'Mini Dumpers for tight access']
@@ -365,7 +365,7 @@ export const MACHINERY_DATA: MachineryItem[] = [
     specs: {
       operatingWeight: '16,000 kg – 28,000 kg GVW',
       enginePower: '180 HP – 280 HP Heavy Turbo',
-      payloadCapacity: '10 to 18 Metric Tons / 1 to 5 Units',
+      payloadCapacity: '1 to 9 Units Load Options',
       operatorType: 'Certified Operator Included'
     },
     features: [
@@ -630,8 +630,8 @@ export const WHY_CHOOSE_US = [
   },
   {
     icon: 'PackageCheck',
-    title: 'End-to-End Machines & Materials Supply',
-    desc: 'A single point of contact for earthmoving machinery hire and direct quarry supply of M-Sand, Aggregates, and Rocks. Saves time and eliminates coordination headaches.'
+    title: 'Complete Machinery, Water & Materials Supply',
+    desc: 'A single point of contact for earthmoving & skid machine hire, bulk red soil, M-Sand & aggregates (1 to 9 units), plus dedicated Construction & Drinking Water tanker supply.'
   },
   {
     icon: 'ShieldCheck',
@@ -643,8 +643,8 @@ export const WHY_CHOOSE_US = [
 export const FAQS_DATA: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'What heavy machinery is available for hire from Sannidhanam Earth Movers in Thrissur?',
-    answer: 'We operate an extensive company-owned fleet in Thrissur, Kerala, including JCB 3DX Backhoe Loaders, Hitachi ZX210 Heavy Tracked Excavators (20-ton class), Hitachi EX70 Mini Excavators for tight residential plots, Komatsu D65EX Crawler Bulldozers, high-impact Hydraulic Rock Breakers, and heavy multi-axle tipper dump trucks. All equipment is fully serviced and maintained.',
+    question: 'What heavy machinery is available for hire from Sannidhanam Earth Movers & Traders in Thrissur?',
+    answer: 'We operate an extensive company-owned fleet in Thrissur, Kerala, including JCB 3DX Backhoe Loaders, Hitachi ZX210 Heavy Tracked Excavators (20-ton class), Hitachi EX70 Mini Excavators for tight residential plots, Komatsu D65EX Crawler Bulldozers, compact Skid Machines for agile loading and grading, high-impact Hydraulic Rock Breakers, and multi-axle tipper dump trucks.',
     category: 'Machinery'
   },
   {
@@ -655,8 +655,8 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     id: 'faq-3',
-    question: 'What certified building materials and aggregates do you supply?',
-    answer: 'We supply quarry-fresh building materials directly to your site across Thrissur. Our material catalog includes double-washed M-Sand (manufactured concrete sand), P-Sand (fine plastering sand), 20mm and 40mm crushed blue granite metal aggregates, 6mm/12mm baby metals, foundation boulder stones, and quarry stone dust. Delivery is handled by our tipper fleet in 1, 2, 3, or 5-unit loads.',
+    question: 'What building materials, aggregates, and soil do you supply?',
+    answer: 'We supply quarry-fresh building materials directly to your site across Thrissur, including double-washed M-Sand (manufactured concrete sand), P-Sand (fine plastering sand), 20mm and 40mm crushed blue granite metal aggregates, 6mm/12mm baby metals, foundation boulder stones, and quarry stone dust in 1, 2, 3, 5, or 9-unit loads—plus bulk natural Red Soil for construction, landscaping, gardening, and land filling.',
     category: 'Materials'
   },
   {

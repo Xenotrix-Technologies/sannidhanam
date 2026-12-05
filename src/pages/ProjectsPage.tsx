@@ -46,7 +46,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             </h1>
             <div className="w-20 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-base sm:text-lg text-charcoal-200 leading-relaxed font-normal">
-              Explore completed commercial excavations, hillside land clearing, road base grading, and building materials distribution executed across Kerala.
+              Explore completed commercial excavations, hillside land clearing, road base grading, red soil land filling, and bulk materials distribution executed across Kerala.
             </p>
           </div>
         </div>

@@ -35,7 +35,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
           </h2>
           <div className="w-16 h-1 bg-yellow rounded-full mx-auto"></div>
           <p className="text-sm sm:text-base text-charcoal-400 mt-2">
-            Clear, upfront information about machinery rentals, certified building materials, pricing structures, and project execution across Thrissur &amp; Kerala.
+            Clear, upfront information about machinery &amp; skid machine rentals, construction &amp; drinking water tankers, red soil, building materials, and site execution across Thrissur &amp; Kerala.
           </p>
 
           {/* Category Filter Pills */}

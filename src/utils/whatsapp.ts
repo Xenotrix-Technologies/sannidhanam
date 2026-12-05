@@ -2,7 +2,7 @@ import { COMPANY_INFO } from '../data/companyData';
 
 export function getWhatsAppUrl(customMessage?: string): string {
   const base = `https://wa.me/${COMPANY_INFO.whatsappNumber}`;
-  const defaultMsg = `Hello Sannidhanam Earth Movers, I would like to enquire about your heavy machinery rental and services.`;
+  const defaultMsg = `Hello Sannidhanam Earth Movers & Traders, I would like to enquire about your heavy machinery hire, water tanker supply, red soil, or building materials.`;
   const text = encodeURIComponent(customMessage || defaultMsg);
   return `${base}?text=${text}`;
 }

@@ -64,8 +64,11 @@
 
 ### 2.6 Multi-Axle Tipper Dump Truck Fleet
 - **Role**: High-capacity spoil haulage and certified quarry building materials delivery.
-- **Capacity**: 10-wheel heavy tippers (16-ton payload) and compact 6-wheelers for narrow lanes.
-- **Typical Use Cases**: M-Sand delivery, P-Sand haulage, 20mm aggregates, foundation boulder transport, excavated earth removal to approved yards.
+- **Capacity**: Heavy multi-axle tippers and compact tippers supporting 1, 2, 3, 5, and 9-unit batch loads.
+- **Typical Use Cases**: M-Sand delivery, P-Sand haulage, 20mm aggregates, foundation boulder transport, bulk red soil supply, and excavated earth removal.
+
+### 2.7 Skid Machine Available for Hire (Compact Skid-Steer Loader)
+- **Role**: Compact loader hire for construction site clearing, soil shifting, surface grading, and material loading in tight residential or commercial areas.
 
 ---
 
@@ -74,7 +77,7 @@
 1. **Rocks / Boulder Stones**:
    - High-density natural hard blue-gray granite quarry stones.
    - Applications: Basement masonry foundations, slope retaining walls, well revetments.
-   - Available Delivery Units: 1, 2, 3, or 5 units per tipper batch.
+   - Available Delivery Units: 1, 2, 3, 5, or 9 units per batch.
 
 2. **Crushed Metals / Coarse Aggregates (20mm & 40mm)**:
    - Machine-crushed angular granite offering strong interlocking mechanical strength.
@@ -97,6 +100,9 @@
 6. **Slurry / Stone Dust (Quarry Dust)**:
    - Consistent mineral compaction filler and sub-base bedding.
    - Applications: Utility pipe bedding, interlocking paver subgrade leveling, and soil stabilization.
+
+7. **Red Soil Available (Red Soil Supply)**:
+   - Natural red soil provided for construction, landscaping, gardening, land filling, and land development based on quantity and delivery requirements.
 
 ---
 

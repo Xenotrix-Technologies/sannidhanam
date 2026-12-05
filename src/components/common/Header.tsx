@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-yellow font-heading flex items-center gap-1.5 mt-0.5">
                 <span>Earth Movers</span>
                 <span className="text-charcoal-500">•</span>
-                <span className="text-charcoal-300 font-normal">Heavy Equipment</span>
+                <span className="text-charcoal-300 font-normal">Traders</span>
               </div>
             </div>
           </button>
@@ -158,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="p-3 bg-charcoal-800 rounded-lg border border-charcoal-700 text-xs text-charcoal-300 space-y-1.5">
               <div className="flex items-center gap-1.5 text-yellow font-medium">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Heavy Machinery Hire, Water Supply &amp; Site Materials</span>
+                <span>Heavy Machinery, Water Tankers, Red Soil &amp; Materials</span>
               </div>
               <p className="text-charcoal-300">
                 {COMPANY_INFO.address.room}, {COMPANY_INFO.address.building}, {COMPANY_INFO.address.city}

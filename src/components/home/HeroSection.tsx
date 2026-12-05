@@ -43,22 +43,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
 
           {/* Supporting Copy */}
           <p className="text-base sm:text-lg md:text-xl text-charcoal-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-            Thrissur's trusted fleet for heavy earthmoving, precision JCB &amp; excavator hire, rock breaking, and certified building materials supply. Built on 15+ years of operational excellence.
+            Thrissur's trusted fleet for heavy earthmoving, JCB, excavator &amp; skid machine hire, bulk red soil, quarry building materials, and construction &amp; drinking water tanker supply.
           </p>
 
           {/* Quick Pillars Chips */}
           <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-charcoal-300 font-medium">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-yellow shrink-0" />
-              <span>Certified Heavy Operators</span>
+              <span>Machinery &amp; Skid Loaders</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-yellow shrink-0" />
-              <span>Modern Hydraulic Machinery</span>
+              <span>Construction &amp; Drinking Water</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-yellow shrink-0" />
-              <span>Direct Quarry-Rate Materials</span>
+              <span>Red Soil &amp; Building Materials</span>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
             <div className="font-heading uppercase tracking-wider font-bold text-xs sm:text-sm text-white mt-0.5">
               Heavy Equipment
             </div>
-            <p className="text-[11px] text-charcoal-400 mt-1">JCBs, excavators, dozers & tippers</p>
+            <p className="text-[11px] text-charcoal-400 mt-1">JCBs, excavators, skid loaders &amp; tankers</p>
           </div>
 
           <div className="bg-charcoal-800/60 backdrop-blur-sm p-4 rounded-lg border border-charcoal-700">

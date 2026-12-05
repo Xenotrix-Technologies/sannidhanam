@@ -27,7 +27,7 @@ export const ProjectsPreview: React.FC<ProjectsPreviewProps> = ({
             </h2>
             <div className="w-16 h-1.5 bg-yellow rounded-full"></div>
             <p className="text-sm sm:text-base text-charcoal-400 mt-2">
-              A showcase of recent earthmoving, deep basement excavation, land development, and materials deliveries across Thrissur and Central Kerala.
+              A showcase of recent earthmoving, deep basement excavation, land development, red soil &amp; materials deliveries across Thrissur and Central Kerala.
             </p>
           </div>
 

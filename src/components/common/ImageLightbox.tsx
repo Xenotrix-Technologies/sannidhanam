@@ -102,7 +102,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ project, onClose }
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-charcoal-700">
             <span className="text-xs text-charcoal-400">
-              Need earthmoving or machinery for a similar project?
+              Need earthmoving, skid loaders, red soil, water tankers, or materials for a similar project?
             </span>
             <a
               href={getProjectWhatsAppUrl(project.title)}

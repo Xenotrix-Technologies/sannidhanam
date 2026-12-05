@@ -36,7 +36,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
         </h2>
 
         <p className="text-base sm:text-lg text-charcoal-200 max-w-2xl mx-auto leading-relaxed">
-          Book reliable earthmoving machinery or order high-grade M-Sand and foundation stones today. Sannidhanam delivers strength, reliability, and precision every day of the week.
+          Book earthmoving machinery, skid loaders, construction or drinking water tankers, bulk red soil, or M-Sand and foundation stones today. Sannidhanam delivers strength, reliability, and precision every day of the week.
         </p>
 
         {/* Buttons Row */}
@@ -71,7 +71,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
         <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-charcoal-400">
           <span className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-yellow" />
-            <span>KM Complex, SM Junction, Thrissur</span>
+            <span>{COMPANY_INFO.address.building}, {COMPANY_INFO.address.city}</span>
           </span>
           <span className="text-charcoal-600">•</span>
           <span className="flex items-center gap-1.5">
