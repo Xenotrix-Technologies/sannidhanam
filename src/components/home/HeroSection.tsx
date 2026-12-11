@@ -12,7 +12,7 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuoteModal }) => {
   return (
-    <section className="relative min-h-[92vh] pt-24 sm:pt-32 pb-16 flex items-center bg-charcoal-900 text-white overflow-hidden">
+    <section className="relative min-h-[85vh] sm:min-h-[92vh] pt-24 pb-12 sm:pt-32 sm:pb-16 flex items-center bg-charcoal-900 text-white overflow-hidden">
       {/* High-Resolution Hero Machinery Background with Perfectly Balanced Industrial Contrast */}
       <div className="absolute inset-0 z-0">
         <img
@@ -31,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
         <div className="max-w-3xl space-y-6 sm:space-y-7">
           {/* Strong Headline */}
           <div className="space-y-2">
-            <h1 className="font-heading font-black tracking-tight text-4xl sm:text-6xl md:text-7xl lg:text-7xl uppercase text-white leading-[0.95] drop-shadow-md">
+            <h1 className="font-heading font-black tracking-tight text-[2.25rem] sm:text-6xl md:text-7xl lg:text-7xl uppercase text-white leading-[0.96] drop-shadow-md">
               Powering Projects.<br />
               <span className="text-yellow inline-block">Moving The Earth.</span>
             </h1>
@@ -92,9 +92,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
           </div>
 
           {/* Direct Dial Banner */}
-          <div className="pt-4 border-t border-charcoal-700/70 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-charcoal-300">
+          <div className="pt-4 border-t border-charcoal-700/70 flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-charcoal-300">
             <span className="text-charcoal-400 font-medium">Quick Booking Hotlines:</span>
-            <div className="flex items-center gap-3 font-semibold">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-semibold">
               <a
                 href={`tel:${COMPANY_INFO.primaryPhoneRaw}`}
                 className="hover:text-yellow text-white inline-flex items-center gap-1.5 bg-charcoal-800/60 px-3 py-1.5 rounded border border-charcoal-700 hover:border-yellow transition-colors"

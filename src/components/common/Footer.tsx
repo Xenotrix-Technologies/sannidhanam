@@ -241,8 +241,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
       </div>
 
       {/* Bottom Legal & Copyright Bar */}
-      <div className="border-t border-charcoal-800 bg-charcoal-900/90 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-charcoal-500 gap-3">
+      <div className="border-t border-charcoal-800 bg-charcoal-900/90 pt-5 pb-20 sm:pb-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-charcoal-500 gap-3">
           <p>© {new Date().getFullYear()} Sannidhanam Earth Movers &amp; Traders. All rights reserved. Thrissur, Kerala.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-charcoal-400">
             <span>Heavy &amp; Skid Machinery</span>

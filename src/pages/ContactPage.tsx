@@ -176,8 +176,8 @@ export const ContactPage: React.FC = () => {
 
             {/* Right Column: Professional Enquiry Form (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl border border-charcoal-200 shadow-xl p-7 sm:p-10 relative">
-                <div className="absolute inset-x-0 top-0 h-6 overflow-hidden rounded-t-3xl pointer-events-none">
+              <div className="bg-white rounded-2xl sm:rounded-3xl border border-charcoal-200 shadow-xl p-5 sm:p-10 relative">
+                <div className="absolute inset-x-0 top-0 h-6 overflow-hidden rounded-t-2xl sm:rounded-t-3xl pointer-events-none">
                   <div className="h-2 bg-yellow w-full"></div>
                 </div>
 
@@ -240,7 +240,7 @@ export const ContactPage: React.FC = () => {
                             placeholder="Your Name"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                           />
                         </div>
 
@@ -254,7 +254,7 @@ export const ContactPage: React.FC = () => {
                             placeholder="1234567890"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                           />
                         </div>
                       </div>
@@ -270,7 +270,7 @@ export const ContactPage: React.FC = () => {
                             placeholder="yourname@gmail.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                           />
                         </div>
 
@@ -284,7 +284,7 @@ export const ContactPage: React.FC = () => {
                             placeholder="Location"
                             value={formData.location}
                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                           />
                         </div>
                       </div>
@@ -328,7 +328,7 @@ export const ContactPage: React.FC = () => {
                           placeholder="Describe your site access, approximate volume/depth, start date, or any special requirement..."
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow resize-none"
+                          className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow resize-none"
                         ></textarea>
                       </div>
 
@@ -366,7 +366,7 @@ export const ContactPage: React.FC = () => {
       </section>
 
       {/* Google Maps Embed / Interactive Location Showcase */}
-      <section className="bg-charcoal-900 py-16 text-white border-t border-charcoal-700">
+      <section className="bg-charcoal-900 py-12 sm:py-16 text-white border-t border-charcoal-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -381,7 +381,7 @@ export const ContactPage: React.FC = () => {
               href={COMPANY_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-yellow-sm self-start sm:self-auto"
+              className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-yellow-sm"
             >
               <span>Open in Google Maps App</span>
               <ArrowUpRight className="w-4 h-4" />

@@ -71,9 +71,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal-900/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fade-in">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal-900/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 py-6 sm:p-6 animate-fade-in">
       <div
-        className="relative bg-charcoal-800 border-2 border-charcoal-600 rounded-xl max-w-xl w-full shadow-2xl my-8"
+        className="relative bg-charcoal-800 border-2 border-charcoal-600 rounded-xl max-w-xl w-full shadow-2xl my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Yellow Industrial Accent */}
@@ -89,7 +89,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         </button>
 
         {submitted ? (
-          <div className="p-8 text-center space-y-5">
+          <div className="p-5 sm:p-8 text-center space-y-5">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle className="w-10 h-10" />
             </div>
@@ -127,8 +127,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             </div>
           </div>
         ) : (
-          <div className="p-6 sm:p-8">
-            <div className="mb-6">
+          <div className="p-5 sm:p-8">
+            <div className="mb-5 sm:mb-6">
               <div className="flex items-center gap-2 text-yellow font-heading font-bold uppercase tracking-widest text-xs mb-1">
                 <span className="w-2 h-2 rounded-full bg-yellow"></span>
                 <span>Direct Enquiries &amp; Dispatch</span>
@@ -168,7 +168,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     placeholder="Your Name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     placeholder="1234567890"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                   />
                 </div>
               </div>
@@ -198,7 +198,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     placeholder="Location"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
+                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
                   />
                 </div>
 
@@ -227,7 +227,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   placeholder="Terrain conditions, soil type, estimated cubic meters, or specific timeline..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow resize-none"
+                  className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2 text-base sm:text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow resize-none"
                 ></textarea>
               </div>
 

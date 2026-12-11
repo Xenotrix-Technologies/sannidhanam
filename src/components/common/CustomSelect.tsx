@@ -72,7 +72,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
-        className={`w-full rounded-lg px-3.5 py-2.5 text-sm font-medium flex items-center justify-between gap-2 text-left transition-all border focus:outline-none ${
+        className={`w-full rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium flex items-center justify-between gap-2 text-left transition-all border focus:outline-none ${
           isDark
             ? `bg-charcoal-900 text-white ${
                 isOpen

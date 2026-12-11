@@ -72,15 +72,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
       </section>
 
       {/* Services List Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-12 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-16">
           {SERVICES_DATA.map((service, index) => {
             const isReversed = index % 2 !== 0;
             return (
               <div
                 key={service.id}
                 id={service.id}
-                className="scroll-mt-28 bg-white rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-6 sm:p-10 target:ring-4 target:ring-yellow/80 target:border-yellow"
+                className="scroll-mt-28 bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-4 sm:p-10 target:ring-4 target:ring-yellow/80 target:border-yellow"
               >
                 <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center ${isReversed ? 'lg:flex-row-reverse' : ''}`}>
                   {/* Image Column (5 cols) */}
@@ -169,10 +169,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                     </div>
 
                     {/* Actions */}
-                    <div className="pt-3 flex flex-wrap items-center gap-3">
+                    <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                       <button
                         onClick={() => onOpenQuoteModal(service.title)}
-                        className="px-6 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-md"
+                        className="w-full sm:w-auto px-6 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md"
                       >
                         <span>Book Service for Site</span>
                         <ArrowRight className="w-4 h-4 text-yellow" />
@@ -182,7 +182,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                         href={getServiceWhatsAppUrl(service.title)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm"
+                        className="w-full sm:w-auto px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         <span>Enquire on WhatsApp</span>
@@ -197,8 +197,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
       </section>
 
       {/* Building Materials Supply Deep Dive Section */}
-      <section id="building-materials" className="py-20 bg-charcoal-900 text-white relative scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section id="building-materials" className="py-12 sm:py-20 bg-charcoal-900 text-white relative scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-yellow font-heading font-black uppercase tracking-widest text-xs">
@@ -360,8 +360,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
       />
 
       {/* Booking Help Strip */}
-      <section className="py-14 bg-charcoal-100 text-charcoal-700 border-t border-charcoal-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <section className="py-10 sm:py-14 bg-charcoal-100 text-charcoal-700 border-t border-charcoal-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
             <h3 className="font-heading font-black text-2xl uppercase tracking-wide text-charcoal-900">
               Need assistance selecting the right machine, material volume, or water tanker?
@@ -371,17 +371,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <a
               href={`tel:${COMPANY_INFO.primaryPhoneRaw}`}
-              className="px-6 py-3.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-md"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
             >
               <Phone className="w-4 h-4 text-yellow" />
               <span>Call {COMPANY_INFO.primaryPhone}</span>
             </a>
             <button
               onClick={() => onOpenQuoteModal()}
-              className="px-6 py-3.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all shadow-yellow-sm"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all shadow-yellow-sm text-center"
             >
               Request Site Visit
             </button>

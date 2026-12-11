@@ -23,10 +23,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
   };
 
   return (
-    <section id="faq" className="py-20 sm:py-24 bg-white text-charcoal-500 relative scroll-mt-24 border-t border-charcoal-200">
+    <section id="faq" className="py-14 sm:py-24 bg-white text-charcoal-500 relative scroll-mt-24 border-t border-charcoal-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
             <HelpCircle className="w-4 h-4 text-yellow-600" />
             <span>Frequently Asked Questions</span>
@@ -40,13 +40,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
           </p>
 
           {/* Category Filter Pills */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-2">
+          <div className="pt-4 flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar pb-1">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeCategory === cat
                     ? 'bg-charcoal-900 text-yellow shadow-md'
                     : 'bg-charcoal-100 text-charcoal-600 hover:bg-charcoal-200'

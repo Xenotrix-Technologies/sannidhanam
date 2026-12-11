@@ -41,9 +41,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
       </section>
 
       {/* Main Story & Experience */}
-      <section className="py-20 bg-charcoal-50">
+      <section className="py-12 sm:py-20 bg-charcoal-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-heading font-black uppercase text-yellow-600 tracking-widest">
@@ -114,9 +114,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
       </section>
 
       {/* Mission, Vision, and Core Values */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
             <span className="text-xs font-heading font-black uppercase text-yellow-600 tracking-widest">
               Guiding Principles
             </span>
@@ -126,8 +126,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuoteModal }) => {
             <div className="w-16 h-1 bg-yellow rounded-full mx-auto"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl bg-charcoal-50 border border-charcoal-200/90 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="p-6 sm:p-8 rounded-2xl bg-charcoal-50 border border-charcoal-200/90 space-y-4">
               <div className="w-12 h-12 rounded-xl bg-charcoal-800 text-yellow flex items-center justify-center font-black font-heading text-xl">
                 01
               </div>

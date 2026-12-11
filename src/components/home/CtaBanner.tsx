@@ -12,7 +12,7 @@ interface CtaBannerProps {
 
 export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
   return (
-    <section className="relative py-20 sm:py-28 bg-charcoal-900 text-white overflow-hidden">
+    <section className="relative py-14 sm:py-28 bg-charcoal-900 text-white overflow-hidden">
       {/* High-Impact Heavy Machinery Background */}
       <div className="absolute inset-0 z-0">
         <img
@@ -69,22 +69,22 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
           </a>
         </div>
 
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-charcoal-400">
+        <div className="pt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 text-xs text-charcoal-400">
           <span className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-yellow" />
+            <MapPin className="w-3.5 h-3.5 text-yellow shrink-0" />
             <span>{COMPANY_INFO.address.building}, {COMPANY_INFO.address.city}</span>
           </span>
-          <span className="text-charcoal-600">•</span>
+          <span className="hidden sm:inline text-charcoal-600">•</span>
           <span className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-yellow" />
+            <Clock className="w-3.5 h-3.5 text-yellow shrink-0" />
             <span>7 Days a Week Support</span>
           </span>
-          <span className="text-charcoal-600">•</span>
+          <span className="hidden sm:inline text-charcoal-600">•</span>
           <a
             href={`tel:${COMPANY_INFO.secondaryPhoneRaw}`}
             className="flex items-center gap-1.5 hover:text-yellow transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-yellow" />
+            <Phone className="w-3.5 h-3.5 text-yellow shrink-0" />
             <span>Secondary Line: {COMPANY_INFO.secondaryPhone}</span>
           </a>
         </div>

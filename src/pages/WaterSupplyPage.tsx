@@ -215,13 +215,13 @@ export const WaterSupplyPage: React.FC<WaterSupplyPageProps> = ({ onOpenQuoteMod
                     </div>
 
                     {/* Enquiry & WhatsApp Buttons */}
-                    <div className="pt-3 flex flex-wrap items-center gap-3">
+                    <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                       <button
                         type="button"
                         onClick={() =>
                           onOpenQuoteModal(`${service.title} (${currentCapacity})`)
                         }
-                        className="px-6 py-3.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 shadow-md cursor-pointer"
+                        className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                       >
                         <span>{service.enquiryButtonLabel}</span>
                         <ArrowRight className="w-4 h-4 text-yellow" />
@@ -234,7 +234,7 @@ export const WaterSupplyPage: React.FC<WaterSupplyPageProps> = ({ onOpenQuoteMod
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm"
+                        className="w-full sm:w-auto px-5 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         <span>WhatsApp: {currentCapacity}</span>
@@ -249,7 +249,7 @@ export const WaterSupplyPage: React.FC<WaterSupplyPageProps> = ({ onOpenQuoteMod
       </section>
 
       {/* Bulk Water Tanker Fleet & Quality Assurance Section */}
-      <section className="py-20 bg-charcoal-900 text-white border-t border-charcoal-700 relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-charcoal-900 text-white border-t border-charcoal-700 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">

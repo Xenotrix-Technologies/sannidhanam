@@ -9,9 +9,9 @@ interface CompanyIntroProps {
 
 export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQuoteModal }) => {
   return (
-    <section className="py-20 sm:py-24 bg-charcoal-50 text-charcoal-500 relative overflow-hidden">
+    <section className="py-14 sm:py-24 bg-charcoal-50 text-charcoal-500 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left: Imagery Column with Overlapping Badges (5 cols) */}
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-charcoal-800 aspect-[4/5] sm:aspect-[3/4]">
@@ -24,7 +24,7 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/80 via-transparent to-transparent"></div>
 
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-24 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white">
                 <span className="font-heading uppercase tracking-widest text-xs font-bold text-yellow block">
                   Groundworks, Water &amp; Materials
                 </span>
@@ -35,9 +35,9 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
             </div>
 
             {/* Floating Experience Badge */}
-            <div className="absolute -bottom-6 -right-4 sm:-right-6 bg-charcoal-800 text-white p-5 sm:p-6 rounded-xl border-2 border-yellow shadow-2xl max-w-[220px]">
-              <div className="font-heading font-black text-4xl text-yellow leading-none">15+</div>
-              <div className="font-heading uppercase font-bold text-xs tracking-wider text-white mt-1">
+            <div className="absolute bottom-3 right-3 sm:-bottom-6 sm:-right-6 bg-charcoal-800/95 sm:bg-charcoal-800 text-white p-3.5 sm:p-6 rounded-xl border-2 border-yellow shadow-2xl max-w-[185px] sm:max-w-[220px]">
+              <div className="font-heading font-black text-3xl sm:text-4xl text-yellow leading-none">15+</div>
+              <div className="font-heading uppercase font-bold text-[11px] sm:text-xs tracking-wider text-white mt-1">
                 Years of Site Leadership
               </div>
               <p className="text-[11px] text-charcoal-300 mt-1 leading-snug">

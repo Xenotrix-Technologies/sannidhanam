@@ -28,11 +28,11 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ project, onClose }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-charcoal-900/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fade-in"
+      className="fixed inset-0 z-50 bg-charcoal-900/95 backdrop-blur-md overflow-y-auto flex items-start sm:items-center justify-center p-3 py-6 sm:p-6 animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative max-w-4xl w-full bg-charcoal-800 rounded-xl overflow-hidden border border-charcoal-700 shadow-2xl"
+        className="relative my-auto max-w-4xl w-full bg-charcoal-800 rounded-xl overflow-hidden border border-charcoal-700 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

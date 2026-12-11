@@ -48,21 +48,21 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Main Navbar */}
       <div
         className={`transition-all duration-300 ${isScrolled
-          ? 'bg-charcoal-900/98 backdrop-blur-md shadow-2xl py-3 border-b border-charcoal-700'
-          : 'bg-charcoal-900/90 backdrop-blur-sm py-4 border-b border-charcoal-800'
+          ? 'bg-charcoal-900/98 backdrop-blur-md shadow-2xl py-2.5 sm:py-3 border-b border-charcoal-700'
+          : 'bg-charcoal-900/90 backdrop-blur-sm py-3 sm:py-4 border-b border-charcoal-800'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
           {/* Company Brand & Logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center space-x-3.5 text-left group focus:outline-none"
+            className="flex items-center space-x-2.5 sm:space-x-3.5 text-left group focus:outline-none min-w-0"
           >
-            <div className="relative">
+            <div className="relative shrink-0">
               <img
                 src="/logo.png"
                 alt="Sannidhanam Earth Movers Logo"
-                className="h-12 w-auto object-contain rounded bg-charcoal-900/40 p-0.5 border border-charcoal-600 group-hover:border-yellow transition-all"
+                className="h-10 sm:h-12 w-auto object-contain rounded bg-charcoal-900/40 p-0.5 border border-charcoal-600 group-hover:border-yellow transition-all"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
                   const fallback = document.getElementById('nav-logo-fallback');
@@ -71,20 +71,20 @@ export const Header: React.FC<HeaderProps> = ({
               />
               <div
                 id="nav-logo-fallback"
-                className="hidden h-12 w-12 rounded bg-yellow text-charcoal-900 font-extrabold items-center justify-center font-heading text-2xl shadow-yellow-sm"
+                className="hidden h-10 w-10 sm:h-12 sm:w-12 rounded bg-yellow text-charcoal-900 font-extrabold items-center justify-center font-heading text-xl sm:text-2xl shadow-yellow-sm"
               >
                 S
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-heading tracking-wider uppercase font-black text-xl sm:text-2xl text-white group-hover:text-yellow transition-colors leading-none">
+                <span className="font-heading tracking-wider uppercase font-black text-lg sm:text-2xl text-white group-hover:text-yellow transition-colors leading-none truncate">
                   Sannidhanam
                 </span>
-                <span className="inline-block w-2 h-2 rounded-full bg-yellow"></span>
+                <span className="inline-block w-2 h-2 rounded-full bg-yellow shrink-0"></span>
               </div>
-              <div className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-yellow font-heading flex items-center gap-1.5 mt-0.5">
+              <div className="text-[10px] sm:text-xs font-semibold tracking-wider sm:tracking-widest uppercase text-yellow font-heading flex items-center gap-1 sm:gap-1.5 mt-0.5">
                 <span>Earth Movers</span>
                 <span className="text-charcoal-500">•</span>
                 <span className="text-charcoal-300 font-normal">Traders</span>
@@ -134,16 +134,16 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-2 lg:hidden">
+          <div className="flex items-center space-x-2 lg:hidden shrink-0">
             <button
               onClick={() => onOpenQuoteModal()}
-              className="sm:hidden px-3 py-1.5 rounded font-heading font-bold text-xs uppercase bg-yellow text-charcoal-900"
+              className="sm:hidden px-3 py-2 rounded font-heading font-bold text-xs uppercase bg-yellow text-charcoal-900 min-h-[38px]"
             >
               Quote
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-charcoal-700 text-charcoal-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-yellow"
+              className="p-2 rounded-lg bg-charcoal-700 text-charcoal-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-yellow min-w-[40px] min-h-[40px] flex items-center justify-center"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -154,8 +154,8 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-charcoal-900/98 backdrop-blur-xl border-b border-charcoal-700 shadow-2xl animate-fade-in">
-          <div className="max-w-7xl mx-auto px-4 py-5 space-y-3">
+        <div className="lg:hidden bg-charcoal-900/98 backdrop-blur-xl border-b border-charcoal-700 shadow-2xl animate-fade-in max-h-[calc(100vh-64px)] overflow-y-auto">
+          <div className="max-w-7xl mx-auto px-4 py-5 pb-6 space-y-3">
             <div className="p-3 bg-charcoal-800 rounded-lg border border-charcoal-700 text-xs text-charcoal-300 space-y-1.5">
               <div className="flex items-center gap-1.5 text-yellow font-medium">
                 <ShieldCheck className="w-4 h-4" />

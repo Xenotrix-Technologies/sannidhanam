@@ -4,10 +4,10 @@ import { TESTIMONIALS_DATA } from '../../data/companyData';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-charcoal-50 text-charcoal-500 relative">
+    <section className="py-14 sm:py-24 bg-charcoal-50 text-charcoal-500 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
             <span className="w-2.5 h-2.5 rounded bg-yellow-500"></span>
             <span>Client Feedback &amp; Reviews</span>
@@ -26,7 +26,7 @@ export const TestimonialsSection: React.FC = () => {
           {TESTIMONIALS_DATA.map((t) => (
             <div
               key={t.id}
-              className="bg-white p-7 sm:p-8 rounded-2xl border border-charcoal-200/90 hover:border-yellow shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group"
+              className="bg-white p-5 sm:p-8 rounded-2xl border border-charcoal-200/90 hover:border-yellow shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group"
             >
               <div>
                 {/* Rating & Quote Icon */}
@@ -45,7 +45,7 @@ export const TestimonialsSection: React.FC = () => {
               </div>
 
               {/* Author Info */}
-              <div className="pt-4 border-t border-charcoal-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-charcoal-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
                   <h4 className="font-heading font-bold uppercase text-base text-charcoal-800 tracking-wide">
                     {t.author}
@@ -55,9 +55,9 @@ export const TestimonialsSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="text-right">
+                <div className="text-left sm:text-right shrink-0">
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-charcoal-100 text-charcoal-600">
-                    <MapPin className="w-3 h-3 text-yellow-600" />
+                    <MapPin className="w-3 h-3 text-yellow-600 shrink-0" />
                     <span>{t.location}</span>
                   </span>
                 </div>

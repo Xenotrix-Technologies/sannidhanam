@@ -21,13 +21,13 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
     : MACHINERY_DATA.filter((m) => m.category === filter);
 
   return (
-    <section className="py-20 sm:py-24 bg-charcoal-800 text-white relative overflow-hidden">
+    <section className="py-14 sm:py-24 bg-charcoal-800 text-white relative overflow-hidden">
       {/* Background Graphic Grid */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#FFB800_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 gap-5 sm:gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-yellow font-heading font-black uppercase tracking-widest text-xs">
               <span className="w-2.5 h-2.5 rounded bg-yellow"></span>
@@ -54,7 +54,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
         </div>
 
         {/* Category Filter Chips */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-charcoal-700">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-8 sm:mb-10 pb-3 sm:pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar border-b border-charcoal-700">
           {[
             { id: 'all', label: 'All Equipment' },
             { id: 'backhoe', label: 'JCB Backhoe Loaders' },
@@ -66,7 +66,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id as any)}
-              className={`px-4 py-2 rounded-lg font-heading font-bold text-xs uppercase tracking-wider transition-all ${
+              className={`px-4 py-2 rounded-lg font-heading font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
                 filter === tab.id
                   ? 'bg-yellow text-charcoal-900 shadow-yellow-sm'
                   : 'bg-charcoal-700/60 text-charcoal-300 hover:bg-charcoal-700 hover:text-white'
@@ -78,7 +78,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
         </div>
 
         {/* Machinery Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredMachines.map((machine, idx) => (
             <div
               key={machine.id}

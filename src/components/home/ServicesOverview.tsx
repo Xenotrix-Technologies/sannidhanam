@@ -15,10 +15,10 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onOpenQuoteModal,
 }) => {
   return (
-    <section className="py-20 sm:py-24 bg-white text-charcoal-500 relative">
+    <section className="py-14 sm:py-24 bg-white text-charcoal-500 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-5 sm:gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
               <span className="w-2.5 h-2.5 rounded bg-yellow"></span>

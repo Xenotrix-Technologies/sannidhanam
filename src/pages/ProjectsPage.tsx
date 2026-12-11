@@ -54,15 +54,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
       </section>
 
       {/* Gallery Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category Filter Chips */}
-          <div className="flex flex-wrap items-center gap-2 mb-12 pb-4 border-b border-charcoal-200">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-8 sm:mb-12 pb-3 sm:pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar border-b border-charcoal-200">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 sm:px-5 py-2.5 rounded-lg font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all ${
+                className={`px-4 sm:px-5 py-2.5 rounded-lg font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
                   activeCategory === cat
                     ? 'bg-charcoal-800 text-yellow shadow-md'
                     : 'bg-white text-charcoal-500 hover:bg-charcoal-100 hover:text-charcoal-800 border border-charcoal-200'
@@ -74,7 +74,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filtered.map((project) => (
               <div
                 key={project.id}

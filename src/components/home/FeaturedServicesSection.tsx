@@ -21,11 +21,11 @@ export const FeaturedServicesSection: React.FC<FeaturedServicesSectionProps> = (
   return (
     <section
       id="water-supply"
-      className="py-20 sm:py-24 bg-charcoal-50 text-charcoal-500 border-t border-charcoal-200 relative scroll-mt-24"
+      className="py-14 sm:py-24 bg-charcoal-50 text-charcoal-500 border-t border-charcoal-200 relative scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 gap-5 sm:gap-6">
           <div className="space-y-2.5 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
               <Layers className="w-4 h-4 text-yellow-600 shrink-0" />
@@ -166,31 +166,31 @@ export const FeaturedServicesSection: React.FC<FeaturedServicesSectionProps> = (
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0">
             <button
               type="button"
               onClick={() => onOpenQuoteModal('Construction Water Supply')}
-              className="px-4 py-3 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all shadow-yellow-sm cursor-pointer"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all shadow-yellow-sm cursor-pointer text-center"
             >
               Enquire Construction Water
             </button>
             <button
               type="button"
               onClick={() => onOpenQuoteModal('Drinking Water Supply')}
-              className="px-4 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-bold text-xs uppercase tracking-wider border border-charcoal-600 hover:border-yellow transition-all cursor-pointer"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-bold text-xs uppercase tracking-wider border border-charcoal-600 hover:border-yellow transition-all cursor-pointer text-center"
             >
               Enquire Drinking Water
             </button>
             <button
               type="button"
               onClick={() => onOpenQuoteModal('Materials Supply: Red Soil Available')}
-              className="px-4 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-bold text-xs uppercase tracking-wider border border-charcoal-600 hover:border-yellow transition-all cursor-pointer"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-bold text-xs uppercase tracking-wider border border-charcoal-600 hover:border-yellow transition-all cursor-pointer text-center"
             >
               Enquire Red Soil
             </button>
             <a
               href={`tel:${COMPANY_INFO.primaryPhoneRaw}`}
-              className="px-4 py-3 rounded-lg bg-charcoal-800/80 hover:bg-charcoal-700 text-charcoal-100 border border-charcoal-600 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-charcoal-800/80 hover:bg-charcoal-700 text-charcoal-100 border border-charcoal-600 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
               aria-label={`Call ${COMPANY_INFO.primaryPhone}`}
             >
               <Phone className="w-4 h-4 text-yellow" />

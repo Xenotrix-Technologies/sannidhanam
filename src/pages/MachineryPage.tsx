@@ -64,10 +64,10 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
       </section>
 
       {/* Fleet Listing Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mb-12 pb-4 border-b border-charcoal-200">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-8 sm:mb-12 pb-3 sm:pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar border-b border-charcoal-200">
             {[
               { id: 'all', label: 'All Fleet Units' },
               { id: 'backhoe', label: 'JCB Backhoe Loaders' },
@@ -80,7 +80,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
               <button
                 key={tab.id}
                 onClick={() => setActiveCategory(tab.id)}
-                className={`px-4 sm:px-5 py-2.5 rounded-lg font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all ${
+                className={`px-4 sm:px-5 py-2.5 rounded-lg font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
                   activeCategory === tab.id
                     ? 'bg-charcoal-800 text-yellow shadow-md'
                     : 'bg-white text-charcoal-500 hover:bg-charcoal-100 hover:text-charcoal-800 border border-charcoal-200'
@@ -92,7 +92,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
           </div>
 
           {/* Machinery Cards */}
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {filtered.map((machine) => {
               const hasNumericSpecs = Boolean(
                 machine.specs.operatingWeight ||
@@ -110,9 +110,9 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
               <div
                 key={machine.id}
                 id={machine.id}
-                className="scroll-mt-28 bg-white rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-6 sm:p-8 target:ring-4 target:ring-yellow/80 target:border-yellow"
+                className="scroll-mt-28 bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-charcoal-200 shadow-md hover:shadow-xl transition-all duration-300 p-4 sm:p-8 target:ring-4 target:ring-yellow/80 target:border-yellow"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
                   {/* Left: Image (5 cols) */}
                   <div className="lg:col-span-5">
                     <div className="relative rounded-2xl overflow-hidden aspect-[16/11] bg-charcoal-900 shadow-md">
@@ -215,16 +215,16 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                     </div>
 
                     {/* Hire Modes & Buttons */}
-                    <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-charcoal-100">
-                      <div className="flex items-center gap-1 text-xs text-charcoal-400">
+                    <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-charcoal-100">
+                      <div className="flex items-center gap-1.5 text-xs text-charcoal-400">
                         <Clock className="w-3.5 h-3.5 text-yellow-600 shrink-0" />
                         <span>Hire Modes: {machine.rentalTypes.join(', ')}</span>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                         <button
                           onClick={() => onOpenQuoteModal(`${machine.name} (${machine.model})`)}
-                          className="px-5 py-2.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-md"
+                          className="w-full sm:w-auto justify-center px-5 py-3 sm:py-2.5 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-md"
                         >
                           <span>Book Machine</span>
                           <ArrowRight className="w-3.5 h-3.5 text-yellow" />
@@ -234,7 +234,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                           href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
+                          className="w-full sm:w-auto justify-center px-4 py-3 sm:py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
                         >
                           <WhatsAppIcon className="w-4 h-4" />
                           <span>WhatsApp Availability</span>
@@ -251,9 +251,9 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
       </section>
 
       {/* Fleet Standards Banner */}
-      <section className="py-14 bg-charcoal-900 text-white border-t border-charcoal-700">
+      <section className="py-10 sm:py-14 bg-charcoal-900 text-white border-t border-charcoal-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center sm:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left">
             <div className="flex items-start gap-3.5">
               <div className="p-3 rounded-xl bg-charcoal-800 text-yellow border border-charcoal-700 shrink-0">
                 <Wrench className="w-6 h-6" />
