@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, Phone, ArrowRight, ShieldAlert } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../../data/companyData';
+import { COMPANY_INFO, SERVICE_SELECT_GROUPS, DURATION_SELECT_GROUPS } from '../../data/companyData';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { CustomSelect } from './CustomSelect';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -24,12 +25,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const presetValues = [
-    ...MACHINERY_DATA.map((m) => `${m.name} (${m.model})`),
-    ...SERVICES_DATA.map((s) => s.title),
-    ...WATER_SUPPLY_DATA.map((w) => w.title),
-    ...BUILDING_MATERIALS.map((mat) => `Materials Supply: ${mat.name}`),
-  ];
+  const presetValues = SERVICE_SELECT_GROUPS.flatMap((g) => g.options.map((o) => o.value));
 
   useEffect(() => {
     if (isOpen) {
@@ -49,7 +45,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
   if (!isOpen) return null;
 
-  const isCustomSelected = selectedItem && !presetValues.includes(selectedItem);
+  const isCustomSelected = Boolean(selectedItem && !presetValues.includes(selectedItem));
+  const modalServiceGroups = isCustomSelected
+    ? [{ label: 'Selected Requirement', options: [{ value: selectedItem, label: selectedItem }] }, ...SERVICE_SELECT_GROUPS]
+    : SERVICE_SELECT_GROUPS;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,11 +73,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal-900/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fade-in">
       <div
-        className="relative bg-charcoal-800 border-2 border-charcoal-600 rounded-xl max-w-xl w-full shadow-2xl overflow-hidden my-8"
+        className="relative bg-charcoal-800 border-2 border-charcoal-600 rounded-xl max-w-xl w-full shadow-2xl my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Yellow Industrial Accent */}
-        <div className="h-2 bg-yellow w-full"></div>
+        <div className="h-2 bg-yellow w-full rounded-t-[10px]"></div>
 
         {/* Modal Close Button */}
         <button
@@ -148,45 +147,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 <label className="block text-xs font-heading uppercase font-bold text-charcoal-200 tracking-wider mb-1.5">
                   Select Machine or Service Required *
                 </label>
-                <select
+                <CustomSelect
                   value={selectedItem}
-                  onChange={(e) => setSelectedItem(e.target.value)}
-                  className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
-                >
-                  {isCustomSelected && (
-                    <optgroup label="Selected Requirement">
-                      <option value={selectedItem}>{selectedItem}</option>
-                    </optgroup>
-                  )}
-                  <optgroup label="Water Supply &amp; Tanker Services">
-                    {WATER_SUPPLY_DATA.map((w) => (
-                      <option key={w.id} value={w.title}>
-                        {w.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Heavy Machinery Fleet">
-                    {MACHINERY_DATA.map((m) => (
-                      <option key={m.id} value={`${m.name} (${m.model})`}>
-                        {m.name} – {m.model}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Earthmoving & Construction Services">
-                    {SERVICES_DATA.map((s) => (
-                      <option key={s.id} value={s.title}>
-                        {s.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Building Materials, Aggregates &amp; Soil">
-                    {BUILDING_MATERIALS.map((mat) => (
-                      <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
-                        {mat.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
+                  onChange={setSelectedItem}
+                  groups={modalServiceGroups}
+                  theme="dark"
+                  ariaLabel="Select Machine or Service Required"
+                />
               </div>
 
               {/* Name & Phone Grid */}
@@ -198,7 +165,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Rajesh Kumar"
+                    placeholder="Your Name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -212,7 +179,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <input
                     type="tel"
                     required
-                    placeholder="e.g. 9496697937"
+                    placeholder="1234567890"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -228,7 +195,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. SM Junction / Thrissur"
+                    placeholder="Location"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-charcoal-500 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -239,20 +206,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <label className="block text-xs font-heading uppercase font-bold text-charcoal-200 tracking-wider mb-1.5">
                     Rental Duration / Scope
                   </label>
-                  <select
+                  <CustomSelect
                     value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
-                  >
-                    <option value="Hourly Hire (Short Job)">Hourly Hire</option>
-                    <option value="Daily Shift (8 Hours)">Daily Shift (8 Hours)</option>
-                    <option value="Weekly Hire (7 Days)">Weekly Hire (7 Days)</option>
-                    <option value="Monthly Project Contract">Monthly Project Contract</option>
-                    <option value="Turnkey Lump Sum Contract">Turnkey Lump Sum Work</option>
-                    <option value="Single Tanker Load (One-Time Delivery)">Single Tanker Load (One-Time Delivery)</option>
-                    <option value="Scheduled Daily / Bulk Tanker Supply">Scheduled Daily / Bulk Tanker Supply</option>
-                    <option value="Bulk Quantity Delivery (Per Need)">Bulk Quantity Delivery (Per Need)</option>
-                  </select>
+                    onChange={setDuration}
+                    groups={DURATION_SELECT_GROUPS}
+                    theme="dark"
+                    ariaLabel="Rental Duration or Scope"
+                    maxMenuHeightClass="max-h-52"
+                  />
                 </div>
               </div>
 

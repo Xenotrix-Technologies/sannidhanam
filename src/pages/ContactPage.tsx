@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Phone, MapPin, Clock, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../data/companyData';
+import { COMPANY_INFO, SERVICE_SELECT_GROUPS, DURATION_SELECT_GROUPS } from '../data/companyData';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
+import { CustomSelect } from '../components/common/CustomSelect';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -175,8 +176,10 @@ export const ContactPage: React.FC = () => {
 
             {/* Right Column: Professional Enquiry Form (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl border border-charcoal-200 shadow-xl p-7 sm:p-10 relative overflow-hidden">
-                <div className="h-2 bg-yellow absolute top-0 left-0 right-0"></div>
+              <div className="bg-white rounded-3xl border border-charcoal-200 shadow-xl p-7 sm:p-10 relative">
+                <div className="absolute inset-x-0 top-0 h-6 overflow-hidden rounded-t-3xl pointer-events-none">
+                  <div className="h-2 bg-yellow w-full"></div>
+                </div>
 
                 {submitted ? (
                   <div className="py-12 text-center space-y-5">
@@ -234,7 +237,7 @@ export const ContactPage: React.FC = () => {
                           <input
                             type="text"
                             required
-                            placeholder="e.g. Suresh Kumar"
+                            placeholder="Your Name"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -248,7 +251,7 @@ export const ContactPage: React.FC = () => {
                           <input
                             type="tel"
                             required
-                            placeholder="e.g. 9496697937"
+                            placeholder="1234567890"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -264,7 +267,7 @@ export const ContactPage: React.FC = () => {
                           </label>
                           <input
                             type="email"
-                            placeholder="e.g. contact@domain.com"
+                            placeholder="yourname@gmail.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -278,7 +281,7 @@ export const ContactPage: React.FC = () => {
                           <input
                             type="text"
                             required
-                            placeholder="e.g. Moorthys Complex / Thrissur"
+                            placeholder="Location"
                             value={formData.location}
                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                             className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow"
@@ -292,59 +295,26 @@ export const ContactPage: React.FC = () => {
                           <label className="block text-xs font-heading uppercase font-bold text-charcoal-700 tracking-wider mb-1.5">
                             Equipment or Service Required *
                           </label>
-                          <select
+                          <CustomSelect
                             value={formData.service}
-                            onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
-                          >
-                            <optgroup label="Water Supply Services">
-                              {WATER_SUPPLY_DATA.map((w) => (
-                                <option key={w.id} value={w.title}>
-                                  {w.title}
-                                </option>
-                              ))}
-                            </optgroup>
-                            <optgroup label="Machinery Fleet">
-                              {MACHINERY_DATA.map((m) => (
-                                <option key={m.id} value={`${m.name} (${m.model})`}>
-                                  {m.name} – {m.model}
-                                </option>
-                              ))}
-                            </optgroup>
-                            <optgroup label="Site Services">
-                              {SERVICES_DATA.map((s) => (
-                                <option key={s.id} value={s.title}>
-                                  {s.title}
-                                </option>
-                              ))}
-                            </optgroup>
-                            <optgroup label="Building Materials, Aggregates &amp; Red Soil">
-                              {BUILDING_MATERIALS.map((mat) => (
-                                <option key={mat.id} value={`Materials Supply: ${mat.name}`}>
-                                  {mat.name}
-                                </option>
-                              ))}
-                            </optgroup>
-                          </select>
+                            onChange={(val) => setFormData({ ...formData, service: val })}
+                            groups={SERVICE_SELECT_GROUPS}
+                            theme="light"
+                            ariaLabel="Equipment or Service Required"
+                          />
                         </div>
 
                         <div>
                           <label className="block text-xs font-heading uppercase font-bold text-charcoal-700 tracking-wider mb-1.5">
                             Rental Scope / Duration
                           </label>
-                          <select
+                          <CustomSelect
                             value={formData.duration}
-                            onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                            className="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg px-3.5 py-2.5 text-sm text-charcoal-800 focus:outline-none focus:border-yellow focus:ring-1 focus:ring-yellow font-medium"
-                          >
-                            <option value="Hourly Hire">Hourly Hire (Short Job)</option>
-                            <option value="Daily Shift (8 Hours)">Daily Shift (8 Hours)</option>
-                            <option value="Weekly Hire (7 Days)">Weekly Hire (7 Days)</option>
-                            <option value="Monthly Lease">Monthly Project Lease</option>
-                            <option value="Lump Sum Work">Turnkey Contract Work</option>
-                            <option value="Single Tanker Load">Single Water Tanker Load</option>
-                            <option value="Recurring Water Tanker Supply">Recurring Bulk Water Supply</option>
-                          </select>
+                            onChange={(val) => setFormData({ ...formData, duration: val })}
+                            groups={DURATION_SELECT_GROUPS}
+                            theme="light"
+                            ariaLabel="Rental Scope or Duration"
+                          />
                         </div>
                       </div>
 

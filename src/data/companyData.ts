@@ -858,3 +858,49 @@ export const FOUR_MAIN_SERVICES: FeaturedServiceCardItem[] = [
   }
 ];
 
+export const SERVICE_SELECT_GROUPS = [
+  {
+    label: 'Water Supply Services',
+    options: WATER_SUPPLY_DATA.map((w) => ({
+      value: w.title,
+      label: w.title,
+    })),
+  },
+  {
+    label: 'Machinery Fleet',
+    options: MACHINERY_DATA.map((m) => ({
+      value: `${m.name} (${m.model})`,
+      label: `${m.name} – ${m.model}`,
+    })),
+  },
+  {
+    label: 'Site Services',
+    options: SERVICES_DATA.map((s) => ({
+      value: s.title,
+      label: s.title,
+    })),
+  },
+  {
+    label: 'Building Materials, Aggregates & Red Soil',
+    options: BUILDING_MATERIALS.map((mat) => ({
+      value: `Materials Supply: ${mat.name}`,
+      label: mat.name,
+    })),
+  },
+];
+
+export const DURATION_SELECT_GROUPS = [
+  {
+    options: [
+      { value: 'Hourly Hire (Short Job)', label: 'Hourly Hire (Short Job)' },
+      { value: 'Daily Shift (8 Hours)', label: 'Daily Shift (8 Hours)' },
+      { value: 'Weekly Hire (7 Days)', label: 'Weekly Hire (7 Days)' },
+      { value: 'Monthly Project Contract', label: 'Monthly Project Lease / Contract' },
+      { value: 'Turnkey Lump Sum Contract', label: 'Turnkey Lump Sum Work' },
+      { value: 'Single Tanker Load (One-Time Delivery)', label: 'Single Water Tanker Load' },
+      { value: 'Scheduled Daily / Bulk Tanker Supply', label: 'Recurring Bulk Water Supply' },
+      { value: 'Bulk Quantity Delivery (Per Need)', label: 'Bulk Quantity Delivery (Per Need)' },
+    ],
+  },
+];
+
