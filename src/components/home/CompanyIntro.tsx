@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Clock, Award, ArrowRight, Wrench } from 'lucide-react';
 import { PageRoute } from '../../types';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 
 interface CompanyIntroProps {
   onNavigate: (page: PageRoute) => void;
@@ -131,13 +132,14 @@ export const CompanyIntro: React.FC<CompanyIntroProps> = ({ onNavigate, onOpenQu
 
             {/* CTAs */}
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onNavigate('about')}
+              <a
+                href={getRouteHref('about')}
+                onClick={(e) => handleSpaLinkClick(e, 'about', onNavigate)}
                 className="px-6 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-sm uppercase tracking-wider transition-all flex items-center gap-2 shadow-md"
               >
                 <span>Read Full Company Profile</span>
                 <ArrowRight className="w-4 h-4 text-yellow" />
-              </button>
+              </a>
 
               <button
                 onClick={onOpenQuoteModal}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Layers, ArrowRight, Check, Phone, ShieldCheck } from 'lucide-react';
 import { FOUR_MAIN_SERVICES, COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface FeaturedServicesSectionProps {
@@ -40,14 +41,14 @@ export const FeaturedServicesSection: React.FC<FeaturedServicesSectionProps> = (
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('water-supply')}
+          <a
+            href={getRouteHref('water-supply')}
+            onClick={(e) => handleSpaLinkClick(e, 'water-supply', onNavigate)}
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-all shadow-md group shrink-0 cursor-pointer"
           >
             <span>Explore Water Supply Page</span>
             <ArrowRight className="w-4 h-4 text-yellow group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
         </div>
 
         {/* Equal-Importance Four Main Services Grid:

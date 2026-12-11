@@ -3,6 +3,7 @@ import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getServiceWhatsAppUrl } from '../../utils/whatsapp';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface ServicesOverviewProps {
@@ -33,13 +34,14 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigate('services')}
+          <a
+            href={getRouteHref('services')}
+            onClick={(e) => handleSpaLinkClick(e, 'services', onNavigate)}
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-all shadow-md group shrink-0"
           >
             <span>View All Services In Detail</span>
             <ArrowRight className="w-4 h-4 text-yellow group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
         </div>
 
         {/* Services Grid (8 Services) */}

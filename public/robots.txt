@@ -1,7 +1,7 @@
 # ==============================================================================
-# Sannidhanam Earth Movers - Robots.txt
-# Website: https://sannidhanamearthmovers.com
-# Location: Thrissur, Kerala, India
+# Sannidhanam Traders & Sannidhanam Earth Movers - Robots.txt
+# Website: https://www.sannidhanamtraders.in
+# Location: SM Junction, Thrissur, Kerala, India
 # ==============================================================================
 
 User-agent: *
@@ -9,27 +9,26 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-# Search Engines
+# Google Search & Image/Favicon Crawlers
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Favicon
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Slurp
-Allow: /
-
 User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
 Allow: /
 
 User-agent: Yandex
 Allow: /
 
 # AI Crawlers & Answer Engines (AGO / AEO Support)
-# Allows generative engines to crawl and index factual company information
 User-agent: GPTBot
 Allow: /
 
@@ -51,18 +50,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: CCBot
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-# Sitemap & LLMs.txt references
-Sitemap: https://sannidhanamearthmovers.com/sitemap.xml
-llms-txt: https://sannidhanamearthmovers.com/llms.txt
+Sitemap: https://www.sannidhanamtraders.in/sitemap.xml
+llms-txt: https://www.sannidhanamtraders.in/llms.txt

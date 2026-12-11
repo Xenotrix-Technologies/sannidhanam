@@ -3,6 +3,7 @@ import { Phone, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
@@ -54,8 +55,9 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
           {/* Company Brand & Logo */}
-          <button
-            onClick={() => handleNavClick('home')}
+          <a
+            href={getRouteHref('home')}
+            onClick={(e) => handleSpaLinkClick(e, 'home', handleNavClick)}
             className="flex items-center space-x-2.5 sm:space-x-3.5 text-left group focus:outline-none min-w-0"
           >
             <div className="relative shrink-0">
@@ -90,16 +92,18 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="text-charcoal-300 font-normal">Traders</span>
               </div>
             </div>
-          </button>
+          </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center space-x-1 xl:space-x-1.5">
             {navLinks.map((link) => {
               const isActive = currentPage === link.route;
               return (
-                <button
+                <a
                   key={link.route}
-                  onClick={() => handleNavClick(link.route)}
+                  href={getRouteHref(link.route)}
+                  onClick={(e) => handleSpaLinkClick(e, link.route, handleNavClick)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-semibold tracking-wide uppercase font-heading transition-all rounded-md relative whitespace-nowrap shrink-0 ${isActive
                     ? 'text-yellow bg-charcoal-700/60'
                     : 'text-charcoal-200 hover:text-white hover:bg-charcoal-700/30'
@@ -109,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-yellow rounded-full shadow-yellow-sm"></span>
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -171,17 +175,19 @@ export const Header: React.FC<HeaderProps> = ({
                 const isActive = currentPage === link.route;
                 const isLastOdd = idx === navLinks.length - 1 && navLinks.length % 2 !== 0;
                 return (
-                  <button
+                  <a
                     key={link.route}
-                    onClick={() => handleNavClick(link.route)}
-                    className={`px-4 py-3 rounded-lg text-left font-heading uppercase text-sm font-bold tracking-wider transition-all ${isLastOdd ? 'col-span-2' : ''
+                    href={getRouteHref(link.route)}
+                    onClick={(e) => handleSpaLinkClick(e, link.route, handleNavClick)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`px-4 py-3 rounded-lg text-left font-heading uppercase text-sm font-bold tracking-wider transition-all block ${isLastOdd ? 'col-span-2' : ''
                       } ${isActive
                         ? 'bg-yellow text-charcoal-900 shadow-yellow-sm'
                         : 'bg-charcoal-800 text-charcoal-200 hover:bg-charcoal-700 hover:text-white'
                       }`}
                   >
                     {link.name}
-                  </button>
+                  </a>
                 );
               })}
             </div>

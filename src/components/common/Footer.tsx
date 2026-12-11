@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, MapPin, Clock, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, targetSectionId?: string) => void;
@@ -109,20 +110,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                 { name: 'Contact & Booking', route: 'contact' as PageRoute },
               ].map((link) => (
                 <li key={link.name}>
-                  <button
-                    onClick={() => {
-                      if (link.sectionId) {
-                        onNavigate(link.route, link.sectionId);
-                      } else {
-                        onNavigate(link.route);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
+                  <a
+                    href={getRouteHref(link.route, link.sectionId)}
+                    onClick={(e) => handleSpaLinkClick(e, link.route, onNavigate, link.sectionId)}
                     className="hover:text-yellow text-charcoal-400 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span className="text-yellow text-base leading-none">›</span>
                     <span>{link.name}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -136,14 +131,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
             <ul className="space-y-1.5 text-xs">
               {SERVICES_DATA.slice(0, 6).map((service) => (
                 <li key={service.id}>
-                  <button
-                    onClick={() => onNavigate('services', service.id)}
+                  <a
+                    href={getRouteHref('services', service.id)}
+                    onClick={(e) => handleSpaLinkClick(e, 'services', onNavigate, service.id)}
                     className="hover:text-yellow text-charcoal-400 hover:translate-x-1 transition-all text-left flex items-center gap-1.5 group cursor-pointer w-full py-0.5"
                     title={`View ${service.title} details`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow shrink-0 group-hover:scale-125 transition-transform"></span>
                     <span className="truncate group-hover:text-white transition-colors">{service.title}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -155,22 +151,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {WATER_SUPPLY_DATA.map((w) => (
-                    <button
+                    <a
                       key={w.id}
-                      onClick={() => onNavigate('water-supply', w.id)}
+                      href={getRouteHref('water-supply', w.id)}
+                      onClick={(e) => handleSpaLinkClick(e, 'water-supply', onNavigate, w.id)}
                       className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
                       title={`View ${w.title} details`}
                     >
                       {w.title}
-                    </button>
+                    </a>
                   ))}
-                  <button
-                    onClick={() => onNavigate('machinery', 'skid-machine')}
+                  <a
+                    href={getRouteHref('machinery', 'skid-machine')}
+                    onClick={(e) => handleSpaLinkClick(e, 'machinery', onNavigate, 'skid-machine')}
                     className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
                     title="View Skid Machine Available for Hire"
                   >
                     Skid Machine Hire
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -180,14 +178,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteModal }) 
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {BUILDING_MATERIALS.map((m) => (
-                    <button
+                    <a
                       key={m.id}
-                      onClick={() => onNavigate('services', m.id)}
+                      href={getRouteHref('services', m.id)}
+                      onClick={(e) => handleSpaLinkClick(e, 'services', onNavigate, m.id)}
                       className="text-[10px] px-2 py-0.5 rounded bg-charcoal-800 hover:bg-yellow hover:text-charcoal-900 border border-charcoal-700 text-charcoal-300 transition-colors cursor-pointer font-medium"
                       title={`View ${m.name} specifications`}
                     >
                       {m.name.split('/')[0].trim()}
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>

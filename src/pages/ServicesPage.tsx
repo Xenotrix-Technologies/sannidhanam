@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, ArrowRight, Phone, Truck, Sparkles } from 'lucide-react';
 import { SERVICES_DATA, BUILDING_MATERIALS, COMPANY_INFO } from '../data/companyData';
 import { getServiceWhatsAppUrl, getMaterialWhatsAppUrl, getWhatsAppUrl } from '../utils/whatsapp';
+import { extractTargetSectionId } from '../utils/routes';
 import { WaterSupplySection } from '../components/home/WaterSupplySection';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
@@ -24,20 +25,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
   };
 
   React.useEffect(() => {
-    const rawHash = window.location.hash;
-    if (rawHash) {
-      const match = rawHash.match(/#([a-zA-Z0-9-]+)$/);
-      if (match && match[1] && match[1] !== 'services') {
-        const targetId = match[1];
-        const timer = setTimeout(() => {
-          const el = document.getElementById(targetId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 120);
-        return () => clearTimeout(timer);
+    const targetId = extractTargetSectionId(window.location.hash);
+    if (!targetId) return;
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    }
+    }, 120);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

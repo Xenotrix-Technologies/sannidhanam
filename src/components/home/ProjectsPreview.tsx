@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, MapPin, Calendar, Eye } from 'lucide-react';
 import { PROJECTS_DATA } from '../../data/companyData';
 import { ProjectItem, PageRoute } from '../../types';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 
 interface ProjectsPreviewProps {
   onNavigate: (page: PageRoute) => void;
@@ -13,10 +14,10 @@ export const ProjectsPreview: React.FC<ProjectsPreviewProps> = ({
   onSelectProject,
 }) => {
   return (
-    <section className="py-20 sm:py-24 bg-white text-charcoal-500 relative">
+    <section className="py-14 sm:py-24 bg-white text-charcoal-500 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-5 sm:gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-yellow-600 font-heading font-black uppercase tracking-widest text-xs">
               <span className="w-2.5 h-2.5 rounded bg-yellow-500"></span>
@@ -31,13 +32,14 @@ export const ProjectsPreview: React.FC<ProjectsPreviewProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigate('projects')}
+          <a
+            href={getRouteHref('projects')}
+            onClick={(e) => handleSpaLinkClick(e, 'projects', onNavigate)}
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-heading font-black text-xs uppercase tracking-wider transition-all shadow-md group shrink-0"
           >
             <span>View Complete Portfolio</span>
             <ArrowRight className="w-4 h-4 text-yellow group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
         </div>
 
         {/* Projects Cards Grid (4 Projects) */}

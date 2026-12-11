@@ -1,137 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <!-- Homepage -->
   <url>
-    <loc>https://sannidhanamearthmovers.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/icon-512x512.png</image:loc>
+      <image:title>Sannidhanam Traders &amp; Earth Movers Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/services/services-banner.jpg</image:loc>
+      <image:title>Sannidhanam Traders Heavy Equipment Fleet and Earthmoving</image:title>
+    </image:image>
   </url>
 
-  <!-- Core Pages -->
   <url>
-    <loc>https://sannidhanamearthmovers.com/#/services</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/water-supply</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/water/construction-water-supply.jpg</image:loc>
+      <image:title>Construction Water Supply Tanker Services Thrissur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/water/drinking-water-supply.jpg</image:loc>
+      <image:title>Drinking Water Supply Tanker Delivery Kerala</image:title>
+    </image:image>
   </url>
+
   <url>
-    <loc>https://sannidhanamearthmovers.com/#/machinery</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/services</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/services/red-soil-supply.jpg</image:loc>
+      <image:title>Bulk Red Soil Supply for Construction and Landscaping</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/services/earthmoving-works.jpg</image:loc>
+      <image:title>Earthmoving Works and Site Grading Thrissur</image:title>
+    </image:image>
   </url>
+
   <url>
-    <loc>https://sannidhanamearthmovers.com/#/about</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/machinery</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/services/skid-machine-hire.jpg</image:loc>
+      <image:title>Skid Machine Available for Hire - Sannidhanam Traders</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/vehicles/jcb-3dx.jpg</image:loc>
+      <image:title>JCB 3DX Backhoe Loader Hire Thrissur</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.sannidhanamtraders.in/projects</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.sannidhanamtraders.in/vehicles/hitachi-heavy.jpg</image:loc>
+      <image:title>Hitachi Heavy Excavator Site Project Thrissur</image:title>
+    </image:image>
   </url>
+
   <url>
-    <loc>https://sannidhanamearthmovers.com/#/projects</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/contact</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/about</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Individual Service Sections -->
   <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#earthmoving</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.sannidhanamtraders.in/contact</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#excavation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#land-clearing</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#site-preparation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#foundation-excavation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#road-construction</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#demolition</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#equipment-rental</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#building-materials</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/water-supply</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/water-supply#construction-water</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/water-supply#drinking-water</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#water-supply</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/machinery#skid-machine</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sannidhanamearthmovers.com/#/services#red-soil</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
   </url>
 </urlset>

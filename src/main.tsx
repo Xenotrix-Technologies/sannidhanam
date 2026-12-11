@@ -1,11 +1,24 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
-import './index.css'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+import { resolveRouteFromLocation } from './utils/routes';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+const rootEl = document.getElementById('root')!;
+const initialRoute = resolveRouteFromLocation(window.location.pathname, window.location.hash).page;
+
+if (rootEl.hasChildNodes()) {
+  ReactDOM.hydrateRoot(
+    rootEl,
+    <React.StrictMode>
+      <App initialPage={initialRoute} />
+    </React.StrictMode>
+  );
+} else {
+  ReactDOM.createRoot(rootEl).render(
+    <React.StrictMode>
+      <App initialPage={initialRoute} />
+    </React.StrictMode>
+  );
+}
 

@@ -3,6 +3,7 @@ import { ArrowRight, Phone, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface HeroSectionProps {
@@ -44,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
 
           {/* Supporting Copy */}
           <p className="text-base sm:text-lg md:text-xl text-charcoal-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-            Thrissur's trusted fleet for heavy earthmoving, JCB, excavator &amp; skid machine hire, bulk red soil, quarry building materials, and construction &amp; drinking water tanker supply.
+            <strong className="text-white font-semibold">Sannidhanam Traders &amp; Earth Movers</strong> — Thrissur&apos;s trusted fleet for heavy earthmoving, JCB, excavator &amp; skid machine hire, bulk red soil, quarry building materials, and construction &amp; drinking water tanker supply.
           </p>
 
           {/* Quick Pillars Chips */}
@@ -65,13 +66,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
 
           {/* Primary & Secondary Call to Actions */}
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-            <button
-              onClick={() => onNavigate('services')}
+            <a
+              href={getRouteHref('services')}
+              onClick={(e) => handleSpaLinkClick(e, 'services', onNavigate)}
               className="px-6 py-4 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-base uppercase tracking-wider transition-all duration-200 shadow-yellow-glow hover:shadow-yellow-glow flex items-center justify-center gap-2.5 transform hover:-translate-y-0.5"
             >
               <span>Explore Our Services</span>
               <ArrowRight className="w-5 h-5 stroke-[2.5]" />
-            </button>
+            </a>
 
             <button
               onClick={() => onOpenQuoteModal()}

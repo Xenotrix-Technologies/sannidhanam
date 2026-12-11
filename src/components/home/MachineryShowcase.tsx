@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { MACHINERY_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getMachineryWhatsAppUrl, getWhatsAppUrl } from '../../utils/whatsapp';
+import { getRouteHref, handleSpaLinkClick } from '../../utils/routes';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface MachineryShowcaseProps {
@@ -43,13 +44,14 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => onNavigate('machinery')}
+            <a
+              href={getRouteHref('machinery')}
+              onClick={(e) => handleSpaLinkClick(e, 'machinery', onNavigate)}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-charcoal-700 hover:bg-charcoal-600 text-white font-heading font-black text-xs uppercase tracking-wider transition-all border border-charcoal-600"
             >
               <span>Explore Fleet Specs</span>
               <ArrowRight className="w-4 h-4 text-yellow" />
-            </button>
+            </a>
           </div>
         </div>
 

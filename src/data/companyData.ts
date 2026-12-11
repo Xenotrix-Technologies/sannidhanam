@@ -642,6 +642,12 @@ export const WHY_CHOOSE_US = [
 
 export const FAQS_DATA: FaqItem[] = [
   {
+    id: 'faq-0',
+    question: 'Who is Sannidhanam Traders in Thrissur, Kerala?',
+    answer: 'Sannidhanam Traders (operating together with Sannidhanam Earth Movers from Ground Floor, Room No. 3, Moorthys complex, SM Junction, Thrissur, Kerala – 680588) is a heavy earthmoving, equipment hire, bulk red soil, quarry building materials, and construction & drinking water tanker supply business serving Thrissur and Central Kerala. Official website: https://www.sannidhanamtraders.in | Phone: +91 9496697937 / +91 9846882822.',
+    category: 'Services'
+  },
+  {
     id: 'faq-1',
     question: 'What heavy machinery is available for hire from Sannidhanam Earth Movers & Traders in Thrissur?',
     answer: 'We operate an extensive company-owned fleet in Thrissur, Kerala, including JCB 3DX Backhoe Loaders, Hitachi ZX210 Heavy Tracked Excavators (20-ton class), Hitachi EX70 Mini Excavators for tight residential plots, Komatsu D65EX Crawler Bulldozers, compact Skid Machines for agile loading and grading, high-impact Hydraulic Rock Breakers, and multi-axle tipper dump trucks.',

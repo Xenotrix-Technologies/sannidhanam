@@ -12,9 +12,18 @@ import { MachineryPage } from './pages/MachineryPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ContactPage } from './pages/ContactPage';
 import { PageRoute, ProjectItem } from './types';
+import {
+  ROUTE_SEO,
+  getRouteHref,
+  resolveRouteFromLocation,
+} from './utils/routes';
 
-export const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
+interface AppProps {
+  initialPage?: PageRoute;
+}
+
+export const App: React.FC<AppProps> = ({ initialPage = 'home' }) => {
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initialPage);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [prefilledService, setPrefilledService] = useState<string | undefined>();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -28,67 +37,60 @@ export const App: React.FC = () => {
     }, 150);
   };
 
-  // Sync with window.location.hash for deep linking & back/forward support
+  // Sync with browser History API URLs (and upgrade legacy #/ hash links)
   useEffect(() => {
-    const handleHashChange = () => {
-      const rawHash = window.location.hash;
-      if (!rawHash) return;
+    const syncFromLocation = () => {
+      const resolved = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+      setCurrentPage(resolved.page);
 
-      const clean = rawHash.replace(/^#\/?/, '');
-      const parts = clean.split(/[#/]/).filter(Boolean);
-      const routeCandidate = parts[0] as PageRoute;
-      const sectionId = parts[1];
+      if (resolved.shouldReplaceLegacyHash) {
+        const cleanHref = getRouteHref(resolved.page, resolved.sectionId);
+        window.history.replaceState({}, '', cleanHref);
+      }
 
-      const validRoutes: PageRoute[] = ['home', 'about', 'services', 'water-supply', 'machinery', 'projects', 'contact'];
-      if (validRoutes.includes(routeCandidate)) {
-        setCurrentPage(routeCandidate);
-        if (sectionId) {
-          scrollToSection(sectionId);
-        }
+      if (resolved.sectionId) {
+        scrollToSection(resolved.sectionId);
       }
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    syncFromLocation();
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
-  // Dynamic SEO Page Title & Meta Description update
+  // Dynamic SEO Page Title, Description, Canonical & OpenGraph Meta update
   useEffect(() => {
-    const metaTitles: Record<PageRoute, string> = {
-      home: 'Sannidhanam Earth Movers & Traders | Water Supply, Skid Machine Hire, Red Soil Supply & Heavy Equipment',
-      about: 'About Us | Sannidhanam Earth Movers & Traders - 15+ Years Excellence in Thrissur, Kerala',
-      services: 'Services | Red Soil Supply, Skid Machine Hire, Water Supply, Excavation & Quarry Materials',
-      'water-supply': 'Water Supply Services | Construction Water & Drinking Water Tanker Delivery - Sannidhanam Traders',
-      machinery: 'Heavy Machinery Fleet | JCB 3DX, Hitachi Excavators, Rock Breakers & Dozers for Rent',
-      projects: 'Project Portfolio & Work Gallery | Sannidhanam Earth Movers Thrissur, Kerala',
-      contact: 'Contact Sannidhanam Earth Movers & Traders | SM Junction, Thrissur, Kerala - Call +91 9496697937'
+    const seo = ROUTE_SEO[currentPage] || ROUTE_SEO.home;
+    document.title = seo.title;
+
+    const updateMeta = (selector: string, attr: 'content' | 'href', val: string) => {
+      const tag = document.querySelector(selector);
+      if (tag) tag.setAttribute(attr, val);
     };
 
-    const metaDescriptions: Record<PageRoute, string> = {
-      home: 'Sannidhanam Earth Movers & Sannidhanam Traders - Construction & Drinking Water Supply, Skid Machine Available for Hire, Bulk Red Soil Supply, JCB/excavator hire, and building materials. Call +91 9496697937.',
-      about: 'Discover our 15+ years of operational excellence in earthmoving, certified equipment operators, water delivery services, and company-owned heavy machinery fleet based in Thrissur, Kerala.',
-      services: 'Specialized earthmoving, precision excavation, construction water supply, drinking water supply, skid machine hire, bulk red soil supply for construction and landscaping, and quarry materials.',
-      'water-supply': 'Dependable construction water supply and clean drinking water tanker services by Sannidhanam Traders. Bulk water delivery for building sites, homes, offices & events.',
-      machinery: 'Explore our modern fleet of JCB 3DX EcoMAX, Hitachi ZX210 heavy excavators, mini excavators, skid machines, rock breakers, and 10-wheel tipper dump trucks for hire.',
-      projects: 'View our completed earthmoving, land clearing, basement excavation, and infrastructure supply projects across Thrissur and Central Kerala.',
-      contact: 'Get in touch with Sannidhanam Earth Movers & Traders at Moorthys Complex, SM Junction, Thrissur for machinery hire, red soil supply, building materials, or water supply. Call +91 9496697937 / +91 9846882822.'
-    };
-
-    document.title = metaTitles[currentPage] || metaTitles.home;
-    const metaDescTag = document.querySelector('meta[name="description"]');
-    if (metaDescTag) {
-      metaDescTag.setAttribute('content', metaDescriptions[currentPage] || metaDescriptions.home);
-    }
+    updateMeta('meta[name="description"]', 'content', seo.description);
+    updateMeta('link[rel="canonical"]', 'href', seo.canonicalUrl);
+    updateMeta('meta[property="og:url"]', 'content', seo.canonicalUrl);
+    updateMeta('meta[property="og:title"]', 'content', seo.title);
+    updateMeta('meta[property="og:description"]', 'content', seo.description);
+    updateMeta('meta[name="twitter:title"]', 'content', seo.title);
+    updateMeta('meta[name="twitter:description"]', 'content', seo.description);
   }, [currentPage]);
 
   const handleNavigate = (page: PageRoute, targetSectionId?: string) => {
     setCurrentPage(page);
+    const nextUrl = getRouteHref(page, targetSectionId);
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
+    }
+
     if (targetSectionId) {
-      window.location.hash = `#/${page}#${targetSectionId}`;
       scrollToSection(targetSectionId);
     } else {
-      window.location.hash = `#/${page}`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

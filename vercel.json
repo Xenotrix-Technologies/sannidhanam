@@ -1,0 +1,43 @@
+{
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/google21d239487abb488a.html",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        { "key": "Content-Type", "value": "image/x-icon" },
+        { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(favicon-.*|icon-.*|apple-touch-icon)\\.png",
+      "headers": [
+        { "key": "Content-Type", "value": "image/png" },
+        { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|vehicles/|services/|materials/|water/|favicon|icon-|apple-touch-icon|logo\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms|google[a-z0-9]+\\.html).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
