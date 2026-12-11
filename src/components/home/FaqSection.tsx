@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, MessageSquare, Phone } from 'lucide-react';
+import { ChevronDown, HelpCircle, Phone } from 'lucide-react';
 import { FAQS_DATA, COMPANY_INFO } from '../../data/companyData';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface FaqSectionProps {
   onOpenQuoteModal: (initialService?: string) => void;
@@ -138,7 +139,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-xs uppercase tracking-wider transition-colors shadow-md"
             >
-              <MessageSquare className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp Us</span>
             </a>
             <button

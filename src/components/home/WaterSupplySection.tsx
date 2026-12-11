@@ -1,8 +1,9 @@
 import React from 'react';
-import { Droplets, ArrowRight, MessageSquare, Check, Phone, ShieldCheck } from 'lucide-react';
+import { Droplets, ArrowRight, Check, Phone, ShieldCheck } from 'lucide-react';
 import { WATER_SUPPLY_DATA, COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWaterSupplyWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface WaterSupplySectionProps {
   onNavigate?: (page: PageRoute, targetSectionId?: string) => void;
@@ -139,7 +140,7 @@ export const WaterSupplySection: React.FC<WaterSupplySectionProps> = ({
                   className="sm:w-auto py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm shrink-0"
                   title={`WhatsApp enquiry for ${item.title}`}
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>WhatsApp Enquiry</span>
                 </a>
               </div>

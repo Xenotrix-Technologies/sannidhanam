@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle, MessageSquare, Phone, ArrowRight, ShieldAlert } from 'lucide-react';
+import { X, CheckCircle, Phone, ArrowRight, ShieldAlert } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../../data/companyData';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -114,7 +115,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 onClick={handleWhatsAppDirect}
                 className="w-full py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all"
               >
-                <MessageSquare className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>Connect on WhatsApp</span>
               </button>
 
@@ -285,7 +286,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     onClick={handleWhatsAppDirect}
                     className="flex-1 py-2.5 rounded-lg bg-emerald-600/20 border border-emerald-500/50 hover:bg-emerald-600 hover:text-white text-emerald-400 font-heading font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>Send on WhatsApp</span>
                   </button>
 

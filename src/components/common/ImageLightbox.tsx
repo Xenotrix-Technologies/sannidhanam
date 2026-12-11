@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { X, MapPin, Calendar, Wrench, MessageSquare } from 'lucide-react';
+import { X, MapPin, Calendar, Wrench } from 'lucide-react';
 import { ProjectItem } from '../../types';
 import { getProjectWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ImageLightboxProps {
   project: ProjectItem | null;
@@ -110,7 +111,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ project, onClose }
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-yellow hover:bg-yellow-400 text-charcoal-900 font-heading font-black text-xs uppercase tracking-wider transition-all shadow-yellow-sm"
             >
-              <MessageSquare className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Enquire for Similar Site</span>
             </a>
           </div>

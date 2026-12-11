@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getServiceWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface ServicesOverviewProps {
   onNavigate: (page: PageRoute, targetSectionId?: string) => void;
@@ -118,7 +119,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                   title="Enquire on WhatsApp"
                   aria-label={`Enquire about ${service.title} on WhatsApp`}
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                 </a>
               </div>
             </div>

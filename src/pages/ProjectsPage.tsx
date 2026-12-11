@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { MapPin, Calendar, Eye, ArrowRight, MessageSquare } from 'lucide-react';
+import { MapPin, Calendar, Eye, ArrowRight } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/companyData';
 import { ProjectItem } from '../types';
 import { getProjectWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 interface ProjectsPageProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -153,7 +154,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     title="Enquire on WhatsApp"
                     aria-label={`Enquire about ${project.title} on WhatsApp`}
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                   </a>
                 </div>
               </div>

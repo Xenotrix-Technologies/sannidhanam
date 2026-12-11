@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Phone, MessageSquare, MapPin, Clock, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Phone, MapPin, Clock, CheckCircle, Send, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_DATA, MACHINERY_DATA, BUILDING_MATERIALS, WATER_SUPPLY_DATA } from '../data/companyData';
 import { getWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -117,7 +118,7 @@ export const ContactPage: React.FC = () => {
                   className="flex items-center gap-4 p-4 rounded-xl bg-emerald-600 text-white shadow-md hover:bg-emerald-500 transition-all"
                 >
                   <div className="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
-                    <MessageSquare className="w-6 h-6 fill-current" />
+                    <WhatsAppIcon className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
                     <span className="text-[11px] font-heading font-bold uppercase text-emerald-100 block">
@@ -162,7 +163,7 @@ export const ContactPage: React.FC = () => {
                       Working Hours
                     </h4>
                     <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 font-semibold text-emerald-600">
-                      Open 7 Days a Week (Sunday to Monday)
+                      Open 7 Days a Week
                     </p>
                     <p className="text-xs text-charcoal-400">
                       Site mobilization: 6:00 AM – 9:00 PM daily
@@ -197,7 +198,7 @@ export const ContactPage: React.FC = () => {
                         onClick={handleWhatsAppSend}
                         className="px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-md"
                       >
-                        <MessageSquare className="w-4 h-4" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         <span>Send Copy via WhatsApp</span>
                       </button>
 
@@ -376,7 +377,7 @@ export const ContactPage: React.FC = () => {
                           onClick={handleWhatsAppSend}
                           className="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                         >
-                          <MessageSquare className="w-4 h-4" />
+                          <WhatsAppIcon className="w-4 h-4" />
                           <span>Send Directly Via WhatsApp</span>
                         </button>
                       </div>

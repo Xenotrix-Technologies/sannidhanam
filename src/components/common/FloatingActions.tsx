@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, ArrowUp } from 'lucide-react';
+import { Phone, ArrowUp } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FloatingActions: React.FC = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -58,7 +59,7 @@ export const FloatingActions: React.FC = () => {
           className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 border-2 border-white/20"
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle className="w-5 h-5 fill-current stroke-[1.5]" />
+          <WhatsAppIcon className="w-5 h-5" />
           <span className="font-heading uppercase font-extrabold text-sm tracking-wider hidden xs:inline">
             WhatsApp Enquiry
           </span>

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Layers, ArrowRight, MessageSquare, Check, Phone, ShieldCheck } from 'lucide-react';
+import { Layers, ArrowRight, Check, Phone, ShieldCheck } from 'lucide-react';
 import { FOUR_MAIN_SERVICES, COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface FeaturedServicesSectionProps {
   onNavigate: (page: PageRoute, targetSectionId?: string) => void;
@@ -135,7 +136,7 @@ export const FeaturedServicesSection: React.FC<FeaturedServicesSectionProps> = (
                   className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm"
                   title={`WhatsApp enquiry for ${item.title}`}
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>WhatsApp Enquiry</span>
                 </a>
               </div>

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Droplets, Check, ArrowRight, MessageSquare, Phone, Truck, ShieldCheck, Clock } from 'lucide-react';
+import { Droplets, Check, ArrowRight, Phone, Truck, ShieldCheck, Clock } from 'lucide-react';
 import { WATER_SUPPLY_DATA, COMPANY_INFO } from '../data/companyData';
 import { getWaterSupplyWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 interface WaterSupplyPageProps {
   onOpenQuoteModal: (initialService?: string) => void;
@@ -235,7 +236,7 @@ export const WaterSupplyPage: React.FC<WaterSupplyPageProps> = ({ onOpenQuoteMod
                         rel="noopener noreferrer"
                         className="px-5 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm"
                       >
-                        <MessageSquare className="w-4 h-4" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         <span>WhatsApp: {currentCapacity}</span>
                       </a>
                     </div>

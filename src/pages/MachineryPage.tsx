@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, MessageSquare, ShieldCheck, Gauge, Wrench, Check, Clock } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Gauge, Wrench, Check, Clock } from 'lucide-react';
 import { MACHINERY_DATA } from '../data/companyData';
 import { getMachineryWhatsAppUrl, getWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 interface MachineryPageProps {
   onOpenQuoteModal: (initialMachine?: string) => void;
@@ -235,7 +236,7 @@ export const MachineryPage: React.FC<MachineryPageProps> = ({ onOpenQuoteModal }
                           rel="noopener noreferrer"
                           className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
                         >
-                          <MessageSquare className="w-3.5 h-3.5" />
+                          <WhatsAppIcon className="w-4 h-4" />
                           <span>WhatsApp Availability</span>
                         </a>
                       </div>

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { MACHINERY_DATA } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getMachineryWhatsAppUrl, getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface MachineryShowcaseProps {
   onNavigate: (page: PageRoute) => void;
@@ -183,7 +184,7 @@ export const MachineryShowcase: React.FC<MachineryShowcaseProps> = ({
                   title="Enquire on WhatsApp"
                   aria-label={`Enquire about ${machine.name} on WhatsApp`}
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                 </a>
               </div>
             </div>

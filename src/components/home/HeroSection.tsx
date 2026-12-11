@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, Phone, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Phone, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface HeroSectionProps {
   onNavigate: (page: PageRoute) => void;
@@ -85,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onOpenQuot
               rel="noopener noreferrer"
               className="sm:hidden px-4 py-3 rounded-lg bg-emerald-600 text-white font-heading font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <MessageSquare className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>

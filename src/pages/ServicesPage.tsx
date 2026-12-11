@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Check, ArrowRight, MessageSquare, Phone, Truck, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, Phone, Truck, Sparkles } from 'lucide-react';
 import { SERVICES_DATA, BUILDING_MATERIALS, COMPANY_INFO } from '../data/companyData';
 import { getServiceWhatsAppUrl, getMaterialWhatsAppUrl, getWhatsAppUrl } from '../utils/whatsapp';
 import { WaterSupplySection } from '../components/home/WaterSupplySection';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 interface ServicesPageProps {
   onOpenQuoteModal: (initialService?: string) => void;
@@ -183,7 +184,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                         rel="noopener noreferrer"
                         className="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm"
                       >
-                        <MessageSquare className="w-4 h-4" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         <span>Enquire on WhatsApp</span>
                       </a>
                     </div>
@@ -338,7 +339,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuoteModal }) 
                             : 'w-full bg-yellow hover:bg-yellow-400 text-charcoal-900 font-black shadow-yellow-sm'
                         } py-2.5 px-4 rounded-lg font-heading text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2`}
                       >
-                        <MessageSquare className="w-3.5 h-3.5" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         <span>
                           {currentUnit ? `Order ${currentUnit} on WhatsApp` : 'WhatsApp Enquiry'}
                         </span>

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageSquare, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Phone, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -211,7 +212,7 @@ export const Header: React.FC<HeaderProps> = ({
                   rel="noopener noreferrer"
                   className="py-2.5 px-3 rounded-lg bg-green-600 hover:bg-green-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5"
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>WhatsApp</span>
                 </a>
               </div>

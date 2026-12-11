@@ -1,8 +1,9 @@
 import React from 'react';
-import { Phone, MessageSquare, ArrowRight, Clock, MapPin } from 'lucide-react';
+import { Phone, ArrowRight, Clock, MapPin } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { PageRoute } from '../../types';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface CtaBannerProps {
   onNavigate?: (page: PageRoute) => void;
@@ -63,7 +64,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenQuoteModal }) => {
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-6 py-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2"
           >
-            <MessageSquare className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             <span>WhatsApp Enquiry</span>
           </a>
         </div>
